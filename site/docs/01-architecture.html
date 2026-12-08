@@ -130,7 +130,7 @@ displayMath:[['$$','$$'],['\\[','\\]']]}};
 <h3>3.2 视觉编码器（Vision Transformer）</h3>
 <p>图像 <code>I ∈ ℝ^{H×W×3}</code> 被切成 <code>P×P</code> 的 patch：</p>
 <div class="math-block">$$v_i = \text{Flatten}(\text{Patch}_i)\, W_{\text{patch}} + b_{\text{patch}}, \quad i=1,\dots,N,\; N=\frac{HW}{P^2}$$</div>
-<p>再加位置编码、 <code>[CLS]</code> token，送进标准 Transformer 得到视觉特征 <code>V ∈ ℝ^{N×d_v}</code>。CLIP 的 ViT-L/14 是最常用的视觉塔之一（patch=14×14）。</p>
+<p>再加位置编码、 <code>[CLS]</code> token，送进标准 Transformer 得到视觉特征 <code>V ∈ ℝ^{N×d_v}</code>。CLIP 的 ViT-L/14 是 LLaVA 采用的视觉塔（patch=14×14）：输入 resize 到 336×336 时得到 24×24=576 个 patch token，输入 224×224 时得到 256 个。patch 大小没有统一默认值——原始 ViT 与 torchvision 的 <code>vit_b_16</code> 用 16，而 CLIP 家族本身就有 B/32、B/16、L/14，Qwen-VL / InternVL 也常用 14。选哪个取决于视觉塔与输入分辨率，不能一概说「默认 16」。</p>
 <h3>3.3 对齐投影层（Projector）</h3>
 <p>视觉特征维度 <code>d_v</code> 与 LLM 词嵌入维度 <code>d_l</code> 通常不同，需要投影：</p>
 <div class="math-block">$$H_v = \text{MLP}(V) \in \mathbb{R}^{N \times d_l}$$</div>
@@ -141,6 +141,11 @@ displayMath:[['$$','$$'],['\\[','\\]']]}};
 <h3>3.5 多模态训练损失</h3>
 <p>与文本相同，仍是自回归交叉熵，只是序列中含有图像 token（这些位置通常不计算 loss，只对文本回答部分计算）：</p>
 <div class="math-block">$$\mathcal{L} = -\sum_{t \in \text{文本回答位置}} \log P_\theta(y_t \mid y_{\lt t}, H_v, x_{\text{instr}})$$</div>
+<h3>3.6 输出形态：理解模型只出文本，统一多模态可出图</h3>
+<p>上面这条链路是<strong>理解型 VLM</strong>：输入可以是图像+文本，输出始终是文本回答，训练损失也只对文本回答位置计算。因此链路中的视觉特征 <code>V</code> 只是编码器输出的 patch 特征张量（中间产物），不是模型生成了一张图片。</p>
+<p>广义的多模态模型还有另外两类输出形态：</p>
+<div class="table-wrap"><table><thead><tr><th>类型</th><th>代表模型</th><th>输出形式</th></tr></thead><tbody><tr><td>理解型 VLM</td><td>LLaVA、Qwen-VL</td><td>文本回答（本页主线）</td></tr><tr><td>定位型</td><td>Qwen-VL、Florence-2</td><td>文本 + 边界框 / 坐标 / mask</td></tr><tr><td>统一多模态</td><td>GPT-4o 图像生成、Gemini、Chameleon、Janus</td><td>文本 + 原生图片</td></tr></tbody></table></div>
+<p>统一多模态一般把图像离散成 token 与文本同序列自回归生成，或接一个扩散头出图，与本节「图像→文本」不是同一条链路。FLUX.1 这类文生图模型属于独立的扩散模型体系（见压缩实验室专题），不要与 VLM 的带图输出混为一谈。</p>
 <hr>
 <h2>4. 核心公式速查表</h2>
 <div class="table-wrap"><table><thead><tr><th>主题</th><th>公式</th><th>一句话</th></tr></thead><tbody><tr><td>语言建模</td><td>$P(x)=\prod_t P(x_t\mid x_{\lt t})$</td><td>预测下一个词</td></tr><tr><td>预训练损失</td><td>$\mathcal{L}=-\sum_t \log P_\theta(x_t\mid x_{\lt t})$</td><td>交叉熵</td></tr><tr><td>注意力</td><td>$\text{softmax}(QK^\top/\sqrt{d_k}+M)V$</td><td>相关性加权汇总</td></tr><tr><td>多头</td><td>$\text{Concat}(\text{head}_i)W^O$</td><td>多子空间并行</td></tr><tr><td>RoPE</td><td>$x_m e^{im\theta}$</td><td>位置=旋转角</td></tr><tr><td>SwiGLU</td><td>$(\text{Swish}(xW_1)\odot xW_3)W_2$</td><td>门控前馈</td></tr><tr><td>LoRA</td><td>$W'=W_0+\frac{\alpha}{r}BA$</td><td>低秩增量</td></tr><tr><td>QLoRA</td><td>NF4 量化基座 + LoRA</td><td>4bit 存储 16bit 计算</td></tr><tr><td>DPO</td><td>$-\log\sigma\big(\beta\log\frac{\pi(y_w)}{\pi_{\text{ref}}(y_w)}-\beta\log\frac{\pi(y_l)}{\pi_{\text{ref}}(y_l)}\big)$</td><td>直接学偏好</td></tr></tbody></table></div>

@@ -271,15 +271,22 @@ def get_multimodal_sample():
     path = os.path.join(DATA_DIR, "multimodal_instruct.json")
     with open(path, "r", encoding="utf-8") as f:
         mm = json.load(f)
+    meta = mm["image_meta"]
+    h, w = (int(v) for v in meta["size"].split("x"))
+    p = meta["patch_size"]
+    n = meta["num_patches"]
+    side = w // p
+    if side * side != n or h != w:
+        raise ValueError("image_meta 不自洽：需满足 size=patch_size×side 且 num_patches=side²")
     steps = [
-        {"stage": "① 图像输入", "artifact": f"{mm['image']}  ({mm['image_meta']['size']})",
-         "shape": "[3, 512, 512]"},
-        {"stage": "② ViT 切 Patch", "artifact": f"patch_size={mm['image_meta']['patch_size']} → {mm['image_meta']['num_patches']} 个 patch token",
-         "shape": f"[{mm['image_meta']['num_patches']}, 3, 14, 14]"},
-        {"stage": "③ 视觉特征", "artifact": "ViT 输出图像特征 V",
-         "shape": f"[{mm['image_meta']['num_patches']}, 1024]"},
+        {"stage": "① 图像输入", "artifact": f"{mm['image']}（resize → {meta['size']}）",
+         "shape": f"[3, {h}, {w}]"},
+        {"stage": "② ViT 切 Patch", "artifact": f"patch_size={p} → {n} 个 patch token（{side}×{side}）",
+         "shape": f"[{n}, 3, {p}, {p}]"},
+        {"stage": "③ 视觉特征", "artifact": "ViT 输出 patch 特征张量 V（中间产物，非图片）",
+         "shape": f"[{n}, 1024]"},
         {"stage": "④ 投影对齐", "artifact": "MLP Projector → H_v（映射到 LLM 词嵌入维度）",
-         "shape": f"[{mm['image_meta']['num_patches']}, 4096]"},
+         "shape": f"[{n}, 4096]"},
         {"stage": "⑤ 序列拼接", "artifact": "图像 token + <image> 位置的文本 token 拼接",
          "shape": "[N+M, 4096]"},
         {"stage": "⑥ 指令微调", "artifact": "只对 assistant 回答位置计算 loss",

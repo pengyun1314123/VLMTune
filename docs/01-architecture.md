@@ -137,7 +137,7 @@ $$\text{RMSNorm}(x) = \frac{x}{\sqrt{\frac{1}{d}\sum_{i=1}^{d} x_i^2 + \epsilon}
 
 $$v_i = \text{Flatten}(\text{Patch}_i)\, W_{\text{patch}} + b_{\text{patch}}, \quad i=1,\dots,N,\; N=\frac{HW}{P^2}$$
 
-再加位置编码、 `[CLS]` token，送进标准 Transformer 得到视觉特征 `V ∈ ℝ^{N×d_v}`。CLIP 的 ViT-L/14 是最常用的视觉塔之一（patch=14×14）。
+再加位置编码、 `[CLS]` token，送进标准 Transformer 得到视觉特征 `V ∈ ℝ^{N×d_v}`。CLIP 的 ViT-L/14 是 LLaVA 采用的视觉塔（patch=14×14）：输入 resize 到 336×336 时得到 24×24=576 个 patch token，输入 224×224 时得到 256 个。patch 大小没有统一默认值——原始 ViT 与 torchvision 的 `vit_b_16` 用 16，而 CLIP 家族本身就有 B/32、B/16、L/14，Qwen-VL / InternVL 也常用 14。选哪个取决于视觉塔与输入分辨率，不能一概说「默认 16」。
 
 ### 3.3 对齐投影层（Projector）
 
@@ -161,6 +161,20 @@ $$H_v = \text{MLP}(V) \in \mathbb{R}^{N \times d_l}$$
 与文本相同，仍是自回归交叉熵，只是序列中含有图像 token（这些位置通常不计算 loss，只对文本回答部分计算）：
 
 $$\mathcal{L} = -\sum_{t \in \text{文本回答位置}} \log P_\theta(y_t \mid y_{\lt t}, H_v, x_{\text{instr}})$$
+
+### 3.6 输出形态：理解模型只出文本，统一多模态可出图
+
+上面这条链路是**理解型 VLM**：输入可以是图像+文本，输出始终是文本回答，训练损失也只对文本回答位置计算。因此链路中的视觉特征 `V` 只是编码器输出的 patch 特征张量（中间产物），不是模型生成了一张图片。
+
+广义的多模态模型还有另外两类输出形态：
+
+| 类型 | 代表模型 | 输出形式 |
+|---|---|---|
+| 理解型 VLM | LLaVA、Qwen-VL | 文本回答（本页主线） |
+| 定位型 | Qwen-VL、Florence-2 | 文本 + 边界框 / 坐标 / mask |
+| 统一多模态 | GPT-4o 图像生成、Gemini、Chameleon、Janus | 文本 + 原生图片 |
+
+统一多模态一般把图像离散成 token 与文本同序列自回归生成，或接一个扩散头出图，与本节「图像→文本」不是同一条链路。FLUX.1 这类文生图模型属于独立的扩散模型体系（见压缩实验室专题），不要与 VLM 的带图输出混为一谈。
 
 ---
 

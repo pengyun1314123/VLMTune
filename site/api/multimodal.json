@@ -3,9 +3,9 @@
     "id": "mm-001",
     "image": "images/cat_on_sofa.jpg",
     "image_meta": {
-      "size": "512x512",
+      "size": "336x336",
       "patch_size": 14,
-      "num_patches": 1369
+      "num_patches": 576
     },
     "conversations": [
       {
@@ -37,23 +37,23 @@
   "steps": [
     {
       "stage": "① 图像输入",
-      "artifact": "images/cat_on_sofa.jpg  (512x512)",
-      "shape": "[3, 512, 512]"
+      "artifact": "images/cat_on_sofa.jpg（resize → 336x336）",
+      "shape": "[3, 336, 336]"
     },
     {
       "stage": "② ViT 切 Patch",
-      "artifact": "patch_size=14 → 1369 个 patch token",
-      "shape": "[1369, 3, 14, 14]"
+      "artifact": "patch_size=14 → 576 个 patch token（24×24）",
+      "shape": "[576, 3, 14, 14]"
     },
     {
       "stage": "③ 视觉特征",
-      "artifact": "ViT 输出图像特征 V",
-      "shape": "[1369, 1024]"
+      "artifact": "ViT 输出 patch 特征张量 V（中间产物，非图片）",
+      "shape": "[576, 1024]"
     },
     {
       "stage": "④ 投影对齐",
       "artifact": "MLP Projector → H_v（映射到 LLM 词嵌入维度）",
-      "shape": "[1369, 4096]"
+      "shape": "[576, 4096]"
     },
     {
       "stage": "⑤ 序列拼接",

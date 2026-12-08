@@ -214,6 +214,18 @@ self.B = nn.Parameter(torch.zeros(d, r))
       </div>
 
       <div class="panel">
+        <div class="panel-head"><h3>输出形态：文本、坐标还是图片？</h3><span class="hint">广义多模态 ≠ 只有看图说话</span></div>
+        <div class="panel-body">
+          <div class="out-forms">
+            <div class="of-card"><div class="of-tag">理解型 VLM</div><h4>图 + 文 → 文本</h4><p>LLaVA / Qwen-VL，本页主线。ViT 输出的是 patch 特征张量（中间产物），最终回答是文本，只对回答段计算 loss。</p></div>
+            <div class="of-card"><div class="of-tag">定位型</div><h4>图 + 文 → 文本 + 坐标</h4><p>Qwen-VL / Florence-2。回答可含边界框、点位或 mask，仍是结构化文本，不是像素级图片。</p></div>
+            <div class="of-card"><div class="of-tag">统一多模态</div><h4>图 + 文 → 文本 + 图片</h4><p>GPT-4o 图像生成 / Gemini / Chameleon / Janus。把图像离散成 token 同序列生成，或接扩散头原生出图。</p></div>
+          </div>
+          <div class="of-note">注：FLUX.1 这类文生图是独立扩散模型（见压缩实验室），不属于本节 VLM 链路。</div>
+        </div>
+      </div>
+
+      <div class="panel">
         <div class="panel-head"><h3>LLaVA 两阶段训练</h3></div>
         <div class="panel-body"><div class="two-stage">
           <div class="ts-card"><div class="ts-badge s1">STAGE 1</div><h4>特征对齐</h4><p>只训练投影层，冻结 ViT 与 LLM。数据：CC3M 图文对约 59.5 万。</p><div class="ts-out">产物 → 对齐好的 Projector</div></div>
