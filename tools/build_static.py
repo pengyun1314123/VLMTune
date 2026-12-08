@@ -384,7 +384,7 @@ ORIGINAL_GET = """async function get(path) {
 def build_frontend():
     print("[3/5] 装配静态前端 ...")
     # 静态资源
-    for rel in ["index.html", "compression.html", "css/style.css", "js/visuals.js", "js/app.js",
+    for rel in ["index.html", "compression.html", "evolution.html", "css/style.css", "js/visuals.js", "js/app.js",
                 "vendor/three.min.js"]:
         src = os.path.join(FRONTEND, rel.replace("/", os.sep))
         dst = os.path.join(SITE, rel.replace("/", os.sep))
@@ -434,6 +434,7 @@ def write_readme():
           "来源：https://github.com/pengyun1314123/VLMTune\n"
           "访问地址：https://pengyun1314123.github.io/VLMTune/\n"
           "专题页面：compression.html（剪枝 / 量化 / 全栈推理加速）\n"
+          "专题页面：evolution.html（对话驱动的模型自进化）\n"
           "入口位置：主站侧栏「资源」与「知识文档」页\n")
 
 
