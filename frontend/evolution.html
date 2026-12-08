@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>对话自进化实验室 · 从用户对话中积累数据 · VLMTune</title>
+<title>自进化实验室 · 反馈信号 / 进化载体 / 全场景 · VLMTune</title>
 <style>
 :root{
   --bg:#0a0e17;--bg2:#0d1220;--panel:#121a2b;--panel2:#162033;--panel3:#1b2740;
@@ -14,10 +14,9 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;font-size:14px;line-height:1.75}
-a{color:var(--cyan);text-decoration:none}
-a:hover{text-decoration:underline}
+a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
 .app{display:flex;min-height:100vh}
-.sidebar{width:250px;flex:0 0 250px;background:var(--bg2);border-right:1px solid var(--border);padding:22px 14px 30px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.sidebar{width:252px;flex:0 0 252px;background:var(--bg2);border-right:1px solid var(--border);padding:22px 14px 30px;position:sticky;top:0;height:100vh;overflow-y:auto}
 .sidebar::-webkit-scrollbar{width:6px}.sidebar::-webkit-scrollbar-thumb{background:var(--border-hi);border-radius:3px}
 .brand{display:flex;align-items:center;gap:10px;padding:0 6px 18px;border-bottom:1px solid var(--border)}
 .brand-mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;color:#07101f;box-shadow:0 4px 18px rgba(34,211,238,.25)}
@@ -42,7 +41,7 @@ a:hover{text-decoration:underline}
 .hero-badge{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--cyan);border:1px solid rgba(34,211,238,.3);padding:4px 12px;border-radius:20px;margin-bottom:16px}
 .hero h1{font-size:32px;line-height:1.3;letter-spacing:.4px}
 .hero h1 .grad{background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero-lead{max-width:840px;color:#b9c7df;margin-top:14px;font-size:14.5px}
+.hero-lead{max-width:860px;color:#b9c7df;margin-top:14px;font-size:14.5px}
 .hero-stats{display:flex;flex-wrap:wrap;gap:30px;margin-top:22px;padding-top:18px;border-top:1px solid var(--border)}
 .hero-stats b{font-size:22px;color:var(--cyan);font-family:var(--mono)}.hero-stats span{display:block;font-size:11px;color:var(--muted)}
 .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
@@ -55,8 +54,7 @@ a:hover{text-decoration:underline}
 .sec-num{font-family:var(--mono);font-size:12px;color:var(--cyan);border:1px solid rgba(34,211,238,.3);padding:3px 9px;border-radius:6px;flex:0 0 auto}
 .sec-head h2{font-size:24px;letter-spacing:.3px}
 .sec-head .sub{color:var(--muted);font-size:12.5px;margin-left:auto;text-align:right}
-h3{font-size:17px;margin:26px 0 12px;color:#fff}
-h4{font-size:14.5px;margin:18px 0 9px;color:#e8f0ff}
+h3{font-size:17px;margin:26px 0 12px;color:#fff}h4{font-size:14.5px;margin:18px 0 9px;color:#e8f0ff}
 p{margin:9px 0;color:#c4d1e6}
 ul,ol{margin:9px 0 9px 20px;color:#c4d1e6}li{margin:5px 0}
 code{font-family:var(--mono);font-size:12.2px;background:rgba(34,211,238,.08);color:#8ee6f7;padding:1px 5px;border-radius:4px}
@@ -76,18 +74,17 @@ strong{color:#fff;font-weight:650}
 .danger{border-left:3px solid var(--rose);background:rgba(251,113,133,.07);padding:11px 15px;border-radius:0 9px 9px 0;margin:14px 0;font-size:12.8px;color:#f5c9d0}
 .formula{font-family:var(--mono);background:linear-gradient(90deg,rgba(167,139,250,.1),rgba(34,211,238,.04));border:1px solid rgba(167,139,250,.22);border-radius:9px;padding:12px 16px;margin:12px 0;color:#e5d9ff;font-size:13px;overflow-x:auto;white-space:nowrap}
 .table-wrap{overflow-x:auto;margin:14px 0;border:1px solid var(--border);border-radius:10px}
-table{border-collapse:collapse;width:100%;font-size:12.4px;min-width:620px}
+table{border-collapse:collapse;width:100%;font-size:12.4px;min-width:660px}
 th{background:var(--panel2);color:#fff;text-align:left;padding:10px 13px;font-weight:600;white-space:nowrap;border-bottom:1px solid var(--border-hi)}
 td{padding:9px 13px;border-bottom:1px solid rgba(36,48,73,.6);color:#c7d3e8;vertical-align:top}
 tr:last-child td{border-bottom:none}tr:nth-child(even) td{background:rgba(255,255,255,.014)}
 td code{white-space:nowrap}
 .pill{display:inline-block;font-size:10px;padding:2px 8px;border-radius:20px;font-family:var(--mono);border:1px solid var(--border-hi);color:var(--muted);white-space:nowrap}
 .pill.g{color:var(--green);border-color:rgba(52,211,153,.35)}.pill.r{color:var(--rose);border-color:rgba(251,113,133,.35)}.pill.a{color:var(--amber);border-color:rgba(251,191,36,.35)}.pill.b{color:var(--blue);border-color:rgba(96,165,250,.35)}.pill.v{color:var(--violet);border-color:rgba(167,139,250,.35)}
-.steps{display:flex;flex-direction:column;gap:10px;counter-reset:st}
+.steps{display:flex;flex-direction:column;gap:10px}
 .step{display:flex;gap:14px;background:var(--panel);border:1px solid var(--border);border-radius:11px;padding:14px 16px}
 .step-n{flex:0 0 28px;height:28px;border-radius:8px;background:linear-gradient(135deg,rgba(34,211,238,.2),rgba(167,139,250,.2));border:1px solid rgba(34,211,238,.35);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;color:var(--cyan);font-weight:700}
 .step-b{flex:1;min-width:0}.step-b h4{margin:1px 0 5px;font-size:13.5px}.step-b p{font-size:12.6px;margin:4px 0}
-.step-b ul{font-size:12.5px;margin:6px 0 4px 18px}
 .step-b .stage-out{margin-top:8px;font-size:11.5px;color:var(--green);font-family:var(--mono)}
 .code-block{position:relative;background:#0b1120;border:1px solid var(--border);border-radius:10px;margin:12px 0;overflow:hidden}
 .code-top{display:flex;justify-content:space-between;align-items:center;padding:7px 13px;border-bottom:1px solid var(--border);background:var(--panel2);font-family:var(--mono);font-size:10.5px;color:var(--muted)}
@@ -106,16 +103,13 @@ pre .k{color:#c4b5fd}pre .s{color:#86efac}pre .c{color:#64748b}pre .f{color:#7dd
 details{background:var(--panel);border:1px solid var(--border);border-radius:10px;margin:9px 0;padding:10px 15px}
 summary{cursor:pointer;font-size:13px;color:#e6edf7;font-weight:600}
 details[open] summary{margin-bottom:9px;color:var(--cyan)}
-.src{font-size:11.5px;color:var(--muted);word-break:break-all}
-.src a{color:var(--blue)}
+.src{font-size:11.5px;color:var(--muted);word-break:break-all}.src a{color:var(--blue)}
 .footer{border-top:1px solid var(--border);padding-top:20px;color:var(--dim);font-size:11.5px}
-/* ---- 本页专用 ---- */
 .fly-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .fly-step{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border:1px solid var(--border);border-radius:9px;background:var(--panel2);opacity:.5;transition:.25s}
 .fly-step.on{opacity:1;border-color:rgba(34,211,238,.5);background:rgba(34,211,238,.06)}
 .fly-step .fn{font-family:var(--mono);font-size:10px;color:var(--cyan);border:1px solid rgba(34,211,238,.35);border-radius:5px;padding:2px 6px;flex:0 0 auto}
-.fly-step .fb{min-width:0}
-.fly-step .fb b{font-size:12.5px;color:#fff;display:block}
+.fly-step .fb{min-width:0}.fly-step .fb b{font-size:12.5px;color:#fff;display:block}
 .fly-step .fb span{font-size:11.5px;color:var(--muted);font-family:var(--mono);word-break:break-word}
 .fly-stack{display:flex;flex-direction:column;gap:8px}
 .meter{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:12px}
@@ -123,10 +117,14 @@ details[open] summary{margin-bottom:9px;color:var(--cyan)}
 .pick-opts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
 .pick-opts label{display:flex;align-items:center;gap:7px;font-size:12px;color:#cbd8ef;background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:7px 11px;cursor:pointer}
 .pick-opts input{accent-color:var(--cyan)}
-.method{transition:.2s}
-.method.hide{display:none}
+.method{transition:.2s}.method.hide{display:none}
 .method .mtags{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
 .cond{font-size:11.5px;color:var(--muted);margin-top:8px}
+.axis{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:var(--panel2);margin:8px 0}
+.axis .ax{font-family:var(--mono);font-size:10px;color:var(--cyan);border:1px solid rgba(34,211,238,.3);border-radius:5px;padding:2px 7px;flex:0 0 auto}
+.ladder{display:flex;flex-direction:column;gap:6px}
+.ladder div{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--panel2);font-size:12px}
+.ladder .lv{font-family:var(--mono);font-size:10px;color:var(--amber);flex:0 0 26px}
 @media(max-width:1000px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}.fly-grid{grid-template-columns:1fr}}
 @media(max-width:760px){.app{display:block}.sidebar{position:static;width:100%;height:auto;border-right:0;border-bottom:1px solid var(--border)}.toc{display:grid;grid-template-columns:repeat(2,1fr)}.topbar{padding:0 18px}.wrap{padding:0 18px 60px}.hero{padding:24px 20px}.hero h1{font-size:26px}.g2,.g3,.g4{grid-template-columns:1fr}.sec-head{flex-wrap:wrap}.sec-head .sub{margin-left:0;text-align:left;width:100%}}
 </style>
@@ -134,70 +132,65 @@ details[open] summary{margin-bottom:9px;color:var(--cyan)}
 <body>
 <div class="app">
 <aside class="sidebar">
-  <div class="brand"><div class="brand-mark">V</div><div><div class="brand-title">VLMTune</div><div class="brand-sub">对话自进化 · 教学实验室</div></div></div>
+  <div class="brand"><div class="brand-mark">V</div><div><div class="brand-title">VLMTune</div><div class="brand-sub">自进化 · 教学实验室</div></div></div>
   <a class="back-link" href="index.html">← 返回主实验室</a>
-  <div class="nav-group-label">建立认知</div>
+  <div class="nav-group-label">建立框架</div>
   <nav class="toc" id="toc">
     <a href="#s0"><span class="tn">00</span>先划清边界</a>
-    <a href="#s1"><span class="tn">01</span>闭环总览：六步飞轮</a>
-    <div class="nav-group-label">数据从哪来</div>
-    <a href="#s2"><span class="tn">02</span>对话里的反馈信号</a>
-    <a href="#s3"><span class="tn">03</span>手段全清单：五类路线</a>
-    <div class="nav-group-label">怎么做</div>
-    <a href="#s4"><span class="tn">04</span>改权重的数学与伪代码</a>
-    <a href="#s5"><span class="tn">05</span>落地架构：异步飞轮</a>
-    <a href="#s6"><span class="tn">06</span>风险、红线与评估</a>
-    <div class="nav-group-label">收尾</div>
-    <a href="#s7"><span class="tn">07</span>选型表与决策路径</a>
-    <a href="#s8"><span class="tn">08</span>资料来源与版本说明</a>
+    <a href="#s1"><span class="tn">01</span>闭环总览与演练</a>
+    <div class="nav-group-label">两个维度</div>
+    <a href="#s2"><span class="tn">02</span>反馈从哪来：六种信号源</a>
+    <a href="#s3"><span class="tn">03</span>进化什么：六个载体</a>
+    <a href="#s4"><span class="tn">04</span>手段全清单</a>
+    <div class="nav-group-label">场景实战</div>
+    <a href="#s5"><span class="tn">05</span>场景全清单</a>
+    <a href="#s6"><span class="tn">06</span>图像与视频生成</a>
+    <a href="#s7"><span class="tn">07</span>强模型判别与 AI 反馈</a>
+    <a href="#s8"><span class="tn">08</span>自博弈与程序进化</a>
+    <div class="nav-group-label">落地</div>
+    <a href="#s9"><span class="tn">09</span>数学与伪代码</a>
+    <a href="#s10"><span class="tn">10</span>异步飞轮架构</a>
+    <a href="#s11"><span class="tn">11</span>风险、验证器与红线</a>
+    <a href="#s12"><span class="tn">12</span>选型表与决策路径</a>
+    <a href="#s13"><span class="tn">13</span>资料来源与版本说明</a>
   </nav>
-  <div class="side-foot">依据：官方文档 / 论文原文<br>整理时间：2026-12 · 结论区分已落地与研究阶段</div>
+  <div class="side-foot">依据：官方文档 / 论文原文<br>整理时间：2026-12 · 区分已落地与研究阶段</div>
 </aside>
 
 <main class="main">
-  <div class="topbar"><div class="crumb">VLMTune / <b>对话自进化实验室</b></div><div class="top-tags"><span class="tag">MEMORY</span><span class="tag">PREFERENCE</span><span class="tag">CONTINUAL</span></div></div>
+  <div class="topbar"><div class="crumb">VLMTune / <b>自进化实验室</b></div><div class="top-tags"><span class="tag">SIGNAL</span><span class="tag">SUBSTRATE</span><span class="tag">SCENARIO</span></div></div>
   <div class="wrap">
 
   <div class="hero">
-    <div class="hero-badge">FROM CONVERSATION TO NEXT SESSION</div>
-    <h1>让模型在对话中<span class="grad">积累经验</span>，并在下一次会话用上它</h1>
-    <p class="hero-lead">「自进化」不等于聊几句就改一次权重。真正可落地的路径是：从对话里采到信号 → 提炼成可复用的数据 → 存进合适的载体 → 在后续会话中生效 → 用评估闸门守住底线。本页把已落地的工程做法与研究方案分开列，标清每种手段改的是什么、多久生效、代价和风险在哪。</p>
+    <div class="hero-badge">FEEDBACK IN, EVOLUTION OUT</div>
+    <h1>自进化：<span class="grad">反馈从哪来，进化发生在哪</span></h1>
+    <p class="hero-lead">自进化不只发生在聊天窗口。用户可以给反馈，更强的模型可以当裁判，代码能跑通、证明能验证、图像能评分、环境能给奖励，模型也可以和自己博弈。本页用两个维度——「反馈信号源」与「进化载体」——把语言、图像、视频、代码、Agent、具身等场景的手段放进同一张地图，并标清哪些已是工程实践、哪些还停在论文里。</p>
     <div class="hero-stats">
-      <div><b>2</b><span>条路线：非参数记忆 / 参数更新</span></div>
-      <div><b>5</b><span>类手段（从画像到快权重）</span></div>
-      <div><b>6</b><span>步数据飞轮闭环</span></div>
-      <div><b>7</b><span>条风险红线</span></div>
+      <div><b>6</b><span>类反馈信号源</span></div>
+      <div><b>6</b><span>类进化载体</span></div>
+      <div><b>8</b><span>类应用场景</span></div>
+      <div><b>10</b><span>条风险红线</span></div>
     </div>
-    <div class="hero-actions"><a class="btn primary" href="#s1">看六步闭环</a><a class="btn ghost" href="#s3">直达手段清单</a><a class="btn ghost" href="#s7">先看怎么选</a></div>
+    <div class="hero-actions"><a class="btn primary" href="#s2">从信号源开始</a><a class="btn ghost" href="#s4">直达手段清单</a><a class="btn ghost" href="#s6">看图像与视频</a></div>
   </div>
 
-  <!-- ========== 00 ========== -->
   <section class="sec" id="s0">
-    <div class="sec-head"><span class="sec-num">00</span><h2>先划清边界</h2><span class="sub">什么才算「靠对话自进化」</span></div>
-    <p>这里讨论的是<strong>跨会话的行为改变</strong>：用户这一轮对话产生的数据，能被保存、提炼，并在之后的会话中让系统表现不同。按「改不改权重」分成两条路线，两者都算进化，但成本、时效和风险完全不同。</p>
-    <div class="grid g2">
-      <div class="card cyan">
-        <div class="kicker">路线 A · 非参数进化</div>
-        <h4>不改权重，改上下文与外部记忆</h4>
-        <p>把对话中的事实、偏好、成败经验、可复用流程写进外部存储；后续会话检索出来注入 prompt，或直接编译成可执行技能。</p>
-        <div class="cond"><span class="pill g">秒级生效</span> <span class="pill g">可删除可审计</span> <span class="pill a">依赖检索质量</span></div>
-      </div>
-      <div class="card violet">
-        <div class="kicker">路线 B · 参数进化</div>
-        <h4>把对话转成训练样本，更新模型权重</h4>
-        <p>满意/不满意信号、用户改写、示范回答构成偏好对或 SFT 样本，通过 DPO / RLHF / LoRA 增量写进参数。通常需要异步训练与灰度上线。</p>
-        <div class="cond"><span class="pill b">能力真正内化</span> <span class="pill a">分钟到天级</span> <span class="pill r">遗忘与污染风险</span></div>
-      </div>
+    <div class="sec-head"><span class="sec-num">00</span><h2>先划清边界</h2><span class="sub">别把所有 self-X 混成一件事</span></div>
+    <p>2026 年的一篇系统综述统计了 2024–2026 年的 1250 篇相关论文，指出「self-refine / self-reward / self-play / self-evolve」这些词掩盖了差别极大的系统。它建议按两个轴来分：<strong>改进的是什么</strong>（部署时的行为、训练后的策略、评估器、还是研究过程本身），以及<strong>环路闭合到什么程度</strong>（人在环、自动信号在环、还是完全无人）。本页再补上工程最关心的第三个轴：反馈从哪来。</p>
+    <div class="axis"><span class="ax">轴 1</span><strong>反馈从哪来</strong><span>用户对话 / 强模型判别 / 可执行验证 / 自生成自博弈 / 规则与基础模型先验 / 跨模型迁移</span></div>
+    <div class="axis"><span class="ax">轴 2</span><strong>进化什么</strong><span>输出与上下文 / 记忆与技能 / 数据 / 参数 / 评估器 / 代码与研究过程</span></div>
+    <div class="axis"><span class="ax">轴 3</span><strong>用在哪</strong><span>语言对话 / 图像 / 视频与 3D / 代码与 Agent / 推理 / 具身 / 语音 / 推荐</span></div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card cyan"><div class="kicker">路线 A · 非参数进化</div><h4>不改权重，改上下文与外部状态</h4><p>记忆、经验库、技能库、harness、检索索引。秒级生效、可删除可审计，是当前产品的主流形态。「模型记住了我」大多数时候来自这里。</p><div class="cond"><span class="pill g">秒级生效</span><span class="pill g">可回滚</span><span class="pill a">依赖检索质量</span></div></div>
+      <div class="card violet"><div class="kicker">路线 B · 参数进化</div><h4>把反馈变成训练信号，写进权重</h4><p>DPO / RLHF / RLAIF / RLVR / 奖励微调 / LoRA 增量。能力真正内化，但几乎都要异步训练、灰度上线与评估闸门。</p><div class="cond"><span class="pill b">能力内化</span><span class="pill a">分钟到天级</span><span class="pill r">遗忘与奖励黑客</span></div></div>
     </div>
-    <div class="warn"><strong>一个常见误区：</strong>「用户说了一句，模型当场永久变聪明」在通用大模型上基本不成立。已落地的产品（例如 ChatGPT 的记忆）主要靠保存事实 + 后台整合 + 后续会话注入，而不是实时全量微调。真正改权重的做法几乎都是采集在线、训练与评估离线，属于「异步飞轮」。</div>
-    <div class="note">还有一个中间地带：<strong>测试时训练 / 快权重</strong>（test-time training）。它在当前会话内用对话内容更新一份临时 LoRA 或快权重，能当场适配，但通常不跨会话永久保留，也不等于参数级长期进化。详见 §3 的 E 类。</div>
+    <div class="warn"><strong>误区：</strong>「聊一句就永久变聪明」不是通用大模型的常态。即便是把用户反馈写进权重，也通常是采集在线、训练离线。更不用说图像、视频模型常常连 likelihood 都不好算，需要专门的奖励微调方法（见 §6）。</div>
   </section>
 
-  <!-- ========== 01 ========== -->
   <section class="sec" id="s1">
-    <div class="sec-head"><span class="sec-num">01</span><h2>闭环总览：六步飞轮</h2><span class="sub">数据怎么从对话走到下一次会话</span></div>
+    <div class="sec-head"><span class="sec-num">01</span><h2>闭环总览与演练</h2><span class="sub">任何信号源都走这套骨架</span></div>
     <div class="figure">
-      <svg viewBox="0 0 1000 210" role="img" aria-label="对话自进化六步闭环流程图">
+      <svg viewBox="0 0 1000 210" role="img" aria-label="自进化六步闭环流程图">
         <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#22d3ee" stroke-width="1.5"/></marker></defs>
         <g fill="#121a2b" stroke="#33456b">
           <rect x="10" y="30" width="140" height="54" rx="9"/><rect x="175" y="30" width="140" height="54" rx="9"/><rect x="340" y="30" width="140" height="54" rx="9"/>
@@ -207,24 +200,24 @@ details[open] summary{margin-bottom:9px;color:var(--cyan)}
           <text x="80" y="52">1 采集</text><text x="245" y="52">2 提炼</text><text x="410" y="52">3 存储</text><text x="575" y="52">4 进化</text><text x="740" y="52">5 治理</text><text x="905" y="52">6 评估</text>
         </g>
         <g fill="#8a99b5" font-size="10.5" font-family="sans-serif" text-anchor="middle">
-          <text x="80" y="71">点赞 / 改写 / 追问</text><text x="245" y="71">事实 / 偏好 / 偏好对</text><text x="410" y="71">画像 / 向量库 / 技能库</text><text x="575" y="71">注入 / 编译 / 训练</text><text x="740" y="71">去重 / 退役 / cap</text><text x="905" y="71">holdout / A-B / 闸门</text>
+          <text x="80" y="71">用户 / 裁判 / 执行 / 自博弈</text><text x="245" y="71">事实 / 偏好 / 轨迹 / 程序</text><text x="410" y="71">画像 / 库 / 回放 / 档案</text><text x="575" y="71">注入 / 编译 / 训练 / 搜索</text><text x="740" y="71">去重 / 退役 / 活跃上限</text><text x="905" y="71">留出集 / A-B / 闸门</text>
         </g>
         <g stroke="#22d3ee" stroke-width="1.5" fill="none" marker-end="url(#ar)">
           <path d="M152 57 H172"/><path d="M317 57 H337"/><path d="M482 57 H502"/><path d="M647 57 H667"/><path d="M812 57 H832"/>
         </g>
         <path d="M905 88 V130 H80 V88" fill="none" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ar)"/>
-        <text x="492" y="145" fill="#a78bfa" font-size="11.5" font-family="sans-serif" text-anchor="middle">下一轮对话带上进化后的状态，循环继续</text>
+        <text x="492" y="145" fill="#a78bfa" font-size="11.5" font-family="sans-serif" text-anchor="middle">下一轮带上进化后的状态，循环继续</text>
         <g fill="#5b6b8c" font-size="10.5" font-family="sans-serif" text-anchor="middle">
-          <text x="80" y="182">非参数路线：步骤 1→2→3→4 即可闭环</text>
+          <text x="80" y="182">非参数路线：1→2→3→4 即可闭环</text>
           <text x="905" y="182">参数路线：必须走完 5→6 才能上线</text>
         </g>
       </svg>
-      <div class="cap">非参数路线可以省掉训练与灰度；参数路线缺了治理和评估就会退化。</div>
+      <div class="cap">信号源变了，骨架不变；变的只是每一步里装的是什么。</div>
     </div>
     <div class="panel">
-      <div class="panel-head"><h3>闭环演练台</h3><span class="hint">点按钮看一轮对话反馈如何走完全流程</span></div>
+      <div class="panel-head"><h3>闭环演练台</h3><span class="hint">点按钮看一轮反馈如何走完全流程</span></div>
       <div class="panel-body">
-        <div style="margin-bottom:14px"><button class="btn primary" id="flyRun">注入一轮用户反馈</button> <span class="hint" id="flyStatus" style="margin-left:10px">等待输入</span></div>
+        <div style="margin-bottom:14px"><button class="btn primary" id="flyRun">注入一轮反馈</button> <span class="hint" id="flyStatus" style="margin-left:10px">等待输入</span></div>
         <div class="fly-grid">
           <div class="fly-stack" id="flySteps"></div>
           <div>
@@ -233,7 +226,7 @@ details[open] summary{margin-bottom:9px;color:var(--cyan)}
               <div class="meter"><span>参数状态</span><b id="mParam">未变化</b></div>
               <div class="meter"><span>生效延迟</span><b id="mLag">—</b></div>
               <div class="meter"><span>遗忘风险</span><b id="mRisk">—</b></div>
-              <p class="cond" id="flyHint" style="margin-top:12px">选择下方的约束条件，可以直接筛选适合你的手段。</p>
+              <p class="cond" id="flyHint" style="margin-top:12px">换一个信号源，采集与提炼步骤会不同，但治理与评估不能省。</p>
             </div></div>
           </div>
         </div>
@@ -241,29 +234,55 @@ details[open] summary{margin-bottom:9px;color:var(--cyan)}
     </div>
   </section>
 
-  <!-- ========== 02 ========== -->
   <section class="sec" id="s2">
-    <div class="sec-head"><span class="sec-num">02</span><h2>对话里的反馈信号</h2><span class="sub">显式稀疏，隐式丰富但带噪</span></div>
-    <p>自进化的原料来自用户在对话中的行为。信号质量和密度决定了后面能走哪条路线。</p>
+    <div class="sec-head"><span class="sec-num">02</span><h2>反馈从哪来：六种信号源</h2><span class="sub">对话只是其中一种</span></div>
+    <div class="grid g3">
+      <div class="card cyan"><div class="kicker">源 1 · 用户对话</div><h4>显式指令、评分、改写、隐式行为</h4><p>最贴近真实需求，但显式反馈稀疏（真实产品约 1–3% 用户会给）；隐式行为量大但噪声高。WildChat 分析中 82% 追问为中性、17% 含负面、1% 正面。</p><div class="cond"><span class="pill g">真实需求</span><span class="pill a">稀疏 / 噪声</span></div></div>
+      <div class="card violet"><div class="kicker">源 2 · 更强模型判别</div><h4>AI 反馈、LLM 裁判、原则解码</h4><p>Constitutional AI / RLAIF 用模型按原则批评与打分；LLM-as-judge、rubric、checklist 把开放任务拆成可判子问题。可规模化，但会继承裁判模型的偏见与盲点。</p><div class="cond"><span class="pill g">可扩展</span><span class="pill r">共谋 / hacking</span></div></div>
+      <div class="card green"><div class="kicker">源 3 · 可执行验证</div><h4>跑测试、执行代码、证明检查、物理约束</h4><p>代码能不能跑通、数学答案对不对、几何重投影误差大不大——这类信号可验证、最难作弊。RLVR 正是把二元成功信号当奖励。</p><div class="cond"><span class="pill g">强 grounding</span><span class="pill a">仅限可验证任务</span></div></div>
+      <div class="card amber"><div class="kicker">源 4 · 自生成与自博弈</div><h4>自己和自己比，用旧版本当对手</h4><p>Self-Instruct 自造指令，STaR 自造推理链，SPIN 把上一轮模型当对手，Self-Rewarding LM 自己评自己。无需新标注，但容易陷入自确认循环。</p><div class="cond"><span class="pill g">零新标注</span><span class="pill r">信号塌陷</span></div></div>
+      <div class="card blue"><div class="kicker">源 5 · 规则与基础模型先验</div><h4>奖励模型、视觉基础模型、人类审美模型</h4><p>图像侧用 ImageReward / PickScore / HPS，视频侧用几何基础模型做重投影一致性，开放对话侧用「宪法」原则。把难以写死的偏好交给一个可微或可判的裁判。</p><div class="cond"><span class="pill b">跨模态可用</span><span class="pill r">奖励黑客</span></div></div>
+      <div class="card rose"><div class="kicker">源 6 · 跨模型迁移</div><h4>教师蒸馏、弱到强、模型合并</h4><p>用强模型输出当学生监督信号，或合并多个专家能力。严格说不完全是「自」进化，但常作为自进化飞轮的冷启动与能力注入环节。</p><div class="cond"><span class="pill b">冷启动快</span><span class="pill a">依赖教师上限</span></div></div>
+    </div>
+    <div class="note"><strong>验证强度是有层级的。</strong>2026 年的综述把信号按可靠性排成一条链：形式化验证器最强（定理证明、精确检查），其次是执行反馈与专用 verifier，再是奖励模型与规则，最弱的是模型对自己的内在评估。实测的自进化强度基本沿着这条链递减；自确认循环、模型坍塌、多样性坍塌都发生在违反这条层级的地方。</div>
     <div class="table-wrap"><table>
-      <thead><tr><th>信号类型</th><th>具体例子</th><th>能转成什么</th><th>密度与噪声</th></tr></thead>
+      <thead><tr><th>信号源</th><th>典型数据</th><th>适合的任务</th><th>主要失效模式</th></tr></thead>
       <tbody>
-        <tr><td><strong>显式指令</strong></td><td>「记住我是素食者」「以后用表格回答」「忘掉这条」</td><td>用户画像 / 系统指令 / 长期偏好</td><td>最干净，但需要用户主动说</td></tr>
-        <tr><td><strong>显式评价</strong></td><td>点赞 / 点踩 / 打分 / 重新生成</td><td>偏好对 → DPO / RLHF</td><td>真实产品中只有约 1–3% 用户会点，样本偏向极端</td></tr>
-        <tr><td><strong>用户改写与示范</strong></td><td>用户直接改掉回答、给出自己写的版本、连续多轮纠正</td><td>chosen = 用户版本，rejected = 原回答</td><td>信息量高，是写作/代码助手的核心信号</td></tr>
-        <tr><td><strong>隐式互动</strong></td><td>继续追问、复制、停留时长、重新提问、换一种问法</td><td>满意度估计 → 奖励模型 / 正样本</td><td>量大；WildChat 分析显示约 82% 追问是中性、17% 含负面、1% 正面</td></tr>
-        <tr><td><strong>不满信号（DSAT）</strong></td><td>投诉、指出错误、要求重做、表达失望</td><td>高质量负样本；配当前策略生成的正样本做迭代 DPO</td><td>比满意信号更常见：WildFeedback 中 DSAT 约 12%、SAT 约 5%</td></tr>
-        <tr><td><strong>行为生理信号</strong></td><td>鼠标轨迹、眼动、表情</td><td>奖励模型的额外特征</td><td>研究阶段（IFllm 等），涉及强隐私，产品化需谨慎</td></tr>
+        <tr><td>用户对话</td><td>点赞点踩、用户改写、DSAT 纠正、追问</td><td>偏好对齐、个性化、产品体验</td><td>反馈稀疏、投毒、讨好</td></tr>
+        <tr><td>强模型判别</td><td>critique、偏好标签、rubric 打分</td><td>安全对齐、开放式写作、难以自动验证的任务</td><td>共享盲点、裁判偏见、奖励黑客</td></tr>
+        <tr><td>可执行验证</td><td>测试结果、编译通过、答案正确性</td><td>代码、数学、形式化任务</td><td>只覆盖可验证部分</td></tr>
+        <tr><td>自生成自博弈</td><td>自造题目、自评分数、旧策略样本</td><td>冷启动、无标注场景</td><td>chosen/rejected 趋同、多样性坍塌</td></tr>
+        <tr><td>规则与基础模型</td><td>ImageReward / PickScore / 几何一致性 / 物理奖励</td><td>图像、视频、3D、风格控制</td><td>过优化奖励导致伪影、质量与多样性权衡</td></tr>
+        <tr><td>跨模型迁移</td><td>教师输出、合并权重、专家数据</td><td>能力冷启动、领域迁移</td><td>学生受限于教师、偏见传递</td></tr>
       </tbody>
     </table></div>
-    <div class="note"><strong>关键判断：</strong>不满信号比满意信号更丰富也更有信息量，因为它直接暴露了部署中的失败模式。DRIFT 这类方法就把真实 DSAT 当负样本、让当前策略现场生成正样本，避免自奖励方法里「chosen 和 rejected 越来越像」的信号塌陷问题。</div>
-    <div class="warn">隐式信号必须做清洗。WildReward 的分析指出：正确的安全拒答也可能被用户打成负反馈；无关的新话题追问不能算满意。直接把原始日志当训练数据会把噪声写进模型。</div>
   </section>
 
-  <!-- ========== 03 ========== -->
   <section class="sec" id="s3">
-    <div class="sec-head"><span class="sec-num">03</span><h2>手段全清单：五类路线</h2><span class="sub">从最轻的记忆到最重的权重更新</span></div>
-    <p>下面按「积累什么、存在哪、怎么在后续会话生效」分成五类。勾选你关心的约束，卡片会实时过滤。</p>
+    <div class="sec-head"><span class="sec-num">03</span><h2>进化什么：六个载体</h2><span class="sub">从改一句话到改研究过程</span></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>载体</th><th>改的是什么</th><th>典型手段</th><th>生效速度</th></tr></thead>
+      <tbody>
+        <tr><td><strong>① 输出与上下文</strong></td><td>这一次回答本身</td><td>Self-Refine、best-of-N、树搜索、自我批评后重写</td><td>当场</td></tr>
+        <tr><td><strong>② 记忆 / 技能 / harness</strong></td><td>外部状态与代理骨架</td><td>用户画像、经验库、技能库、提示词进化、harness 重写</td><td>下一会话</td></tr>
+        <tr><td><strong>③ 数据</strong></td><td>训练集与课程</td><td>Self-Instruct、STaR、自蒸馏、课程自动生成、回放缓冲</td><td>训练后</td></tr>
+        <tr><td><strong>④ 参数</strong></td><td>模型权重</td><td>SFT / DPO / RLHF / RLAIF / RLVR / 奖励微调 / LoRA</td><td>异步</td></tr>
+        <tr><td><strong>⑤ 评估器</strong></td><td>定义「更好」的信号本身</td><td>奖励模型迭代、verifier 共进化、rubric 生成、元评估</td><td>异步</td></tr>
+        <tr><td><strong>⑥ 代码与研究过程</strong></td><td>产生改进的机制</td><td>FunSearch / AlphaEvolve / Darwin Gödel Machine / AI Scientist</td><td>长周期</td></tr>
+      </tbody>
+    </table></div>
+    <div class="ladder">
+      <div><span class="lv">L1</span><b>输出层</b>：回答不满意就重写，权重与外部状态都不变——最安全，也最不持久。</div>
+      <div><span class="lv">L2</span><b>状态层</b>：记忆、技能、harness 变化——下一会话就不同，可审计可回滚。</div>
+      <div><span class="lv">L3</span><b>策略层</b>：训练改变权重——能力内化，需要评估闸门。</div>
+      <div><span class="lv">L4</span><b>评估器层</b>：连「什么是好」都进化——收益最大，风险也最大，必须有独立锚点。</div>
+      <div><span class="lv">L5</span><b>研究层</b>：改进机制本身被改进（递归自改进）——目前只在受控实验里看到片段。</div>
+    </div>
+  </section>
+
+  <section class="sec" id="s4">
+    <div class="sec-head"><span class="sec-num">04</span><h2>手段全清单</h2><span class="sub">勾选约束实时筛选</span></div>
+    <p>下面每张卡都标了信号源、载体与成熟度。勾选你关心的约束可以过滤；常见做法是组合——记忆负责即时性，训练负责内化，验证器负责不跑偏。</p>
     <div class="pick-opts" id="pickOpts">
       <label><input type="checkbox" data-pick="no-weight">不动权重</label>
       <label><input type="checkbox" data-pick="instant">秒级生效</label>
@@ -271,207 +290,207 @@ details[open] summary{margin-bottom:9px;color:var(--cyan)}
       <label><input type="checkbox" data-pick="auditable">可删除可审计</label>
     </div>
     <div class="grid g2" id="methodGrid">
-      <div class="card cyan method" data-tags="no-weight instant persistent auditable">
-        <div class="kicker">A · 用户画像 / 长期记忆</div>
-        <h4>记住用户事实、偏好与约束</h4>
-        <p>把「我是素食者」「会议纪要要含行动项」这类稳定信息写入画像，后续会话注入上下文。ChatGPT 的记忆从 2024 年的「保存记忆」演进到 2025 年的后台 Dreaming、再到 2026 年的 Dreaming V3，能在用户没明确说「记住」时从多轮对话中整合，并处理时效性（例如某次派对计划过期）。MemGPT / Letta 则是把上下文管理做成显式的分层记忆系统。</p>
-        <div class="mtags"><span class="pill g">已大规模落地</span><span class="pill a">记忆会陈旧</span></div>
-        <p class="cond">对话 → 事实抽取 → 画像存储 → 检索注入。关键是时间衰减、冲突消解、用户可查看与删除。</p>
-      </div>
-      <div class="card cyan method" data-tags="no-weight instant persistent auditable">
-        <div class="kicker">A · 检索索引 / 对话资产</div>
-        <h4>把对话产生的文档与结论沉淀成知识库</h4>
-        <p>用户在会话里貼入的文档、确认过的结论、生成的代码，写入向量库或文档库，之后通过 RAG 取回。严格说这不是「模型变聪明」，而是外部知识可复用；但它是成本最低、最可控的跨会话积累方式。</p>
-        <div class="mtags"><span class="pill g">工程成熟</span><span class="pill b">不内化到参数</span></div>
-        <p class="cond">适合企业知识、项目上下文；不适合改变模型的表达风格与判断标准。</p>
-      </div>
-      <div class="card violet method" data-tags="no-weight instant persistent">
-        <div class="kicker">B · 情景记忆 / 反思</div>
-        <h4>从成败轨迹里提炼经验教训</h4>
-        <p>Reflexion 让模型对失败轨迹做语言反思，下一次重试时带上批评；ExpeL 进一步跨任务收集成功与失败轨迹，抽成「insights」并在新任务里检索相似案例作为示例。Generative Agents 的 reflection 也是同一思路：把零散事件压成高层判断。</p>
-        <div class="mtags"><span class="pill v">研究已验证</span><span class="pill a">依赖相似任务检索</span></div>
-        <p class="cond">对话/轨迹 → 反思摘要 → 经验库 → 相似检索。不碰参数，但需要好的检索与压缩。</p>
-      </div>
-      <div class="card violet method" data-tags="no-weight instant persistent">
-        <div class="kicker">C · 技能库 / 可复用流程</div>
-        <h4>把重复做过的事固化成技能</h4>
-        <p>Voyager 在 Minecraft 里把验证成功的程序存成可执行技能库，按相似度检索复用；Claude Code / Cursor 允许用户与 agent 沉淀 rules、skills。更进一步的 Muscle Memory 把反复出现的模式编译成独立 mini-agent，而不是只检索一段文字让大模型自己解释执行。</p>
-        <div class="mtags"><span class="pill v">部分落地</span><span class="pill r">自生成技能质量不稳</span></div>
-        <p class="cond">重要反例：Ratchet 引用 SkillsBench 的结果——LLM 自写技能相对无技能基线提升约 +0.0pp，人工策划技能 +16.2pp。瓶颈不在「写得出」，而在生命周期管理：退役、活跃上限、去重、写作规范。</p>
-      </div>
-      <div class="card green method" data-tags="persistent">
-        <div class="kicker">D · 显式反馈 → 偏好对齐</div>
-        <h4>点赞点踩与用户改写直接变成偏好对</h4>
-        <p>经典 RLHF/DPO 路线：用户选出的回答作 chosen，原回答作 rejected，用 DPO 更新策略。WILDREWARD 用真实交互训练奖励模型，并发现 online DPO 带来明显提升、offline DPO 几乎无效——静态数据跟不上策略分布变化。</p>
-        <div class="mtags"><span class="pill g">落地成熟</span><span class="pill a">需要训练与灰度</span></div>
-        <p class="cond">反馈 → 偏好对 → 训练 → 评估 → 上线。适合全局风格、安全边界、指令遵循的长期对齐。</p>
-      </div>
-      <div class="card green method" data-tags="persistent auditable">
-        <div class="kicker">D · 用户级个性化 LoRA</div>
-        <h4>为每个用户养一份可插拔的适配器</h4>
-        <p>冻结基座，只训低秩增量 ΔW = BA。对话积累的个人偏好写成小样本，定期更新该用户的 LoRA，推理时按用户加载。好处是更新便宜、可回滚、不污染全局权重；代价是存储与路由复杂度。SuperIntelliAgent 等工作已展示异步在线 LoRA 更新，把推理期产生的数据直接纳入训练。</p>
-        <div class="mtags"><span class="pill b">参数高效</span><span class="pill g">可隔离可回滚</span></div>
-        <p class="cond">适合「这个用户独特、但不想影响别人」的场景；同时保留回放缓冲防遗忘。</p>
-      </div>
-      <div class="card amber method" data-tags="instant">
-        <div class="kicker">E · 测试时训练 / 快权重</div>
-        <h4>会话当场适配，但通常不永久保留</h4>
-        <p>Test-Time Training 思路是在推理时用当前输入做一次轻量更新，应对分布偏移。TMEM 把经验蒸馏进会话内的 fast LoRA，在一次 rollout 中实时改变策略；Doc-to-LoRA 用超网络把文档内化进 LoRA。这类方法生效快，但多数是临时适配，不等于跨会话长期进化。</p>
-        <div class="mtags"><span class="pill a">研究前沿</span><span class="pill r">稳定性未充分验证</span></div>
-        <p class="cond">适合长文档、单次复杂任务、即时个性化；不要把它当成「永久学会了」。</p>
-      </div>
-      <div class="card rose method" data-tags="persistent">
-        <div class="kicker">F · 自动课程与知识更新</div>
-        <h4>系统自己找新材料、自己出题、自己训练</h4>
-        <p>严格说不完全依赖用户对话，但常与反馈飞轮并用。ALAS 让 agent 检索最新资料、蒸馏成 QA、跑 SFT + DPO 并迭代评估，在时效性问题上把准确率从约 15% 提到 90%；SEAL 让模型自己生成 self-edit 训练数据；DPSE 把 SFT 与偏好优化合成双阶段自进化。</p>
-        <div class="mtags"><span class="pill r">研究阶段</span><span class="pill a">依赖来源质量</span></div>
-        <p class="cond">适合知识过期快的领域；与用户对话数据结合时要防止错误信息被当成权威来源。</p>
-      </div>
+      <div class="card cyan method" data-tags="no-weight instant persistent auditable"><div class="kicker">A · 用户画像 / 长期记忆</div><h4>记住事实、偏好与约束</h4><p>写入稳定信息，后续会话注入。ChatGPT 记忆从 2024 保存记忆到 2025 后台 Dreaming、2026 Dreaming V3，能处理时效性与冲突；MemGPT / Letta 把上下文管理做成显式分层系统。</p><div class="mtags"><span class="pill g">已规模化</span><span class="pill a">记忆会陈旧</span></div><p class="cond">信号源：用户对话 · 载体：状态层</p></div>
+      <div class="card cyan method" data-tags="no-weight instant persistent auditable"><div class="kicker">A · 检索索引 / 对话资产</div><h4>沉淀文档、代码与结论</h4><p>会话中产生的资料写入向量库或文档库，之后 RAG 取回。不改模型，但外部知识可复用，是成本最低的跨会话积累。</p><div class="mtags"><span class="pill g">工程成熟</span><span class="pill b">不内化</span></div><p class="cond">信号源：用户对话 · 载体：状态层</p></div>
+      <div class="card violet method" data-tags="no-weight instant persistent"><div class="kicker">B · 情景记忆 / 反思</div><h4>从成败轨迹提炼经验</h4><p>Reflexion 对失败做语言反思并在重试时带上；ExpeL 跨任务收集轨迹抽成 insights 并检索相似案例；Generative Agents 把零散事件压成高层判断。</p><div class="mtags"><span class="pill v">研究已验证</span><span class="pill a">依赖检索</span></div><p class="cond">信号源：执行反馈 / 自生成 · 载体：状态层</p></div>
+      <div class="card violet method" data-tags="no-weight instant persistent"><div class="kicker">C · 技能库 / harness</div><h4>固化流程，并管理生命周期</h4><p>Voyager 存可执行技能并自验证；Self-Harness 从执行轨迹定位薄弱处、做有界修改并回归测试。关键反例：LLM 自写技能在 SkillsBench 上 +0.0pp，人工策划 +16.2pp——瓶颈是退役与治理。</p><div class="mtags"><span class="pill v">部分落地</span><span class="pill r">库漂移</span></div><p class="cond">信号源：执行反馈 · 载体：状态层</p></div>
+      <div class="card green method" data-tags="persistent"><div class="kicker">D · 偏好优化（DPO / RLHF）</div><h4>偏好对直接改策略</h4><p>用户选择、改写与评分构成 chosen / rejected。WILDREWARD 显示 online DPO 明显有效而 offline 几乎无效；DRIFT 用真实不满信号当负样本避免信号塌陷。</p><div class="mtags"><span class="pill g">落地成熟</span><span class="pill a">需训练灰度</span></div><p class="cond">信号源：用户 / 强模型 · 载体：参数层</p></div>
+      <div class="card green method" data-tags="persistent auditable"><div class="kicker">D · 用户级个性化 LoRA</div><h4>每个用户一份可插拔适配器</h4><p>冻结基座只训低秩增量，更新便宜、可回滚、不污染全局。SuperIntelliAgent 展示异步在线 LoRA 更新与回放缓冲。</p><div class="mtags"><span class="pill b">参数高效</span><span class="pill g">可隔离</span></div><p class="cond">信号源：用户对话 · 载体：参数层</p></div>
+      <div class="card amber method" data-tags="instant"><div class="kicker">E · 测试时训练 / 快权重</div><h4>会话内当场适配</h4><p>Test-Time Training 应对分布偏移；TMEM 把经验蒸馏进会话内 fast LoRA；Doc-to-LoRA 用超网络内化文档。快，但通常不跨会话永久保留。</p><div class="mtags"><span class="pill a">研究前沿</span><span class="pill r">不持久</span></div><p class="cond">信号源：当前输入 · 载体：参数层（临时）</p></div>
+      <div class="card rose method" data-tags="persistent"><div class="kicker">F · 自动课程与知识更新</div><h4>自己找材料、出题、训练</h4><p>ALAS 检索最新资料、蒸馏 QA、跑 SFT + DPO 并迭代评估；DPSE 把 SFT 与偏好优化合成双阶段自进化；SEAL 让模型生成 self-edit。</p><div class="mtags"><span class="pill r">研究阶段</span><span class="pill a">来源质量</span></div><p class="cond">信号源：外部资料 / 自生成 · 载体：数据层</p></div>
+      <div class="card blue method" data-tags="persistent"><div class="kicker">G · 奖励微调（图像 / 视频）</div><h4>用可微奖励或 MDP 直接优化生成模型</h4><p>ReFL 用 ImageReward 反向传播；DDPO / DPOK 把去噪当多步决策；Diffusion-DPO 免去显式奖励模型；VideoGPA 用几何基础模型自动构造偏好对。</p><div class="mtags"><span class="pill v">研究到落地之间</span><span class="pill r">奖励黑客</span></div><p class="cond">信号源：奖励模型 / 基础模型 · 载体：参数层 · 见 §6</p></div>
+      <div class="card amber method" data-tags="persistent"><div class="kicker">H · 自博弈与自奖励</div><h4>自己生成训练信号</h4><p>SPIN 用旧版本当对手、Self-Rewarding LM 自评自训、STaR 自造推理链、Self-Instruct 自造指令。无需新标注，但需要外部锚点防止自我确认。</p><div class="mtags"><span class="pill v">研究活跃</span><span class="pill r">信号塌陷</span></div><p class="cond">信号源：自生成 · 载体：数据 + 参数层 · 见 §8</p></div>
+      <div class="card violet method" data-tags="persistent"><div class="kicker">I · 评估器进化</div><h4>连裁判一起进化</h4><p>Who Verifies the Verifier 把 verifier 本身当进化对象：由 detector 组成、出生门禁、按与锚点的一致性选择。关键发现：下游任务分数无法验证 verifier，一个「全通过」的坏 verifier 也能训出不错的技能。</p><div class="mtags"><span class="pill r">前沿研究</span><span class="pill a">需独立锚点</span></div><p class="cond">信号源：执行 / 锚点 · 载体：评估器层 · 见 §11</p></div>
+      <div class="card rose method" data-tags="persistent"><div class="kicker">J · 程序搜索与代码自修改</div><h4>让代理改自己的代码</h4><p>FunSearch / AlphaEvolve 用进化搜索发现算法；Darwin Gödel Machine 维护可运行代理档案并实测每个改动；自进化编码代理综述区分 scaffold 重写、档案式进化与 harness 进化。</p><div class="mtags"><span class="pill r">受控实验</span><span class="pill r">高风险</span></div><p class="cond">信号源：执行验证 · 载体：代码 / 研究层 · 见 §8</p></div>
     </div>
-    <div id="pickEmpty" class="warn" style="display:none">当前约束下没有完全匹配的手段。可以少勾一项再看——现实中通常需要组合：记忆负责即时性，训练负责内化。</div>
-    <div class="note">这张表按「从对话中积累什么」分类。真实系统往往是组合：ChatGPT 的记忆 + 后台 Dreaming 属于 A/B，反馈按钮与数据控制属于 D，而「技能」入口则落在 C。</div>
+    <div id="pickEmpty" class="warn" style="display:none">当前约束下没有完全匹配的手段。可以少勾一项——现实中通常需要组合使用。</div>
   </section>
 
-  <!-- ========== 04 ========== -->
-  <section class="sec" id="s4">
-    <div class="sec-head"><span class="sec-num">04</span><h2>改权重的数学与伪代码</h2><span class="sub">DPO、LoRA、防遗忘</span></div>
-    <h3>4.1 偏好优化：把「用户更喜欢哪个回答」写进参数</h3>
-    <p>DPO 不需要单独训练奖励模型，直接用偏好对优化策略。对话里的用户改写、点赞、不满纠正都能构造成 chosen / rejected。</p>
+  <section class="sec" id="s5">
+    <div class="sec-head"><span class="sec-num">05</span><h2>场景全清单</h2><span class="sub">同一套逻辑，不同的裁判与载体</span></div>
+    <div class="grid g4">
+      <div class="card cyan"><div class="kicker">语言对话</div><h4>偏好与记忆</h4><p>用户画像、偏好对、DPO / RLAIF。最成熟的落地区。</p></div>
+      <div class="card violet"><div class="kicker">图像生成</div><h4>奖励与审美</h4><p>ImageReward / PickScore / DINO 做裁判，ReFL、Diffusion-DPO、KTO 更新模型。</p></div>
+      <div class="card violet"><div class="kicker">视频 / 3D</div><h4>几何与物理一致性</h4><p>重投影误差、物理奖励、FlowGRPO / DanceGRPO、VideoGPA 的几何偏好对。</p></div>
+      <div class="card green"><div class="kicker">代码与 Agent</div><h4>可执行验证</h4><p>测试通过率、SWE-bench、harness 重写、技能库与 verifier 共进化。</p></div>
+      <div class="card amber"><div class="kicker">数学与推理</div><h4>可验证奖励</h4><p>RLVR、过程奖励模型、GRPO 多候选采样、自造推理链 STaR。</p></div>
+      <div class="card blue"><div class="kicker">具身与机器人</div><h4>环境反馈</h4><p>Voyager 式技能积累、真实/仿真环境奖励、跨任务经验迁移；agent-environment 共进化是研究前沿。</p></div>
+      <div class="card rose"><div class="kicker">语音与音频</div><h4>主观评价 + 可验证属性</h4><p>可懂度、说话人一致性、情感匹配等可测属性配合主观评分；整体成熟度低于文本与图像。</p></div>
+      <div class="card green"><div class="kicker">推荐与搜索</div><h4>点击与停留</h4><p>隐式反馈的成熟战场；排序模型长期依赖用户行为回流，但要注意信息茧房与偏差放大。</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="s6">
+    <div class="sec-head"><span class="sec-num">06</span><h2>图像与视频生成的自进化</h2><span class="sub">生成模型的反馈和语言模型完全不同</span></div>
+    <p>语言模型能算整句 likelihood，扩散模型的多步去噪很难直接套同一套 RLHF。图像/视频侧的做法是：先把「好」变成可打分的东西（人类偏好奖励模型、基础模型特征、几何或物理约束），再想办法把这个分数回传到生成过程。</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>方法</th><th>信号</th><th>怎么更新</th><th>要点</th></tr></thead>
+      <tbody>
+        <tr><td><strong>ImageReward + ReFL</strong></td><td>人类偏好训练的奖励模型</td><td>只在最后去噪步反传奖励梯度，省显存</td><td>早期步分数区分度低，末段才看得清好坏；直接优化易奖励黑客</td></tr>
+        <tr><td><strong>Diffusion-DPO / D3PO</strong></td><td>成对偏好图</td><td>用 ELBO 近似 log-likelihood 比，直接优化偏好</td><td>不需要显式奖励模型，离线稳定</td></tr>
+        <tr><td><strong>DPOK / DDPO</strong></td><td>任意可计算奖励</td><td>把去噪建成 MDP，用 PPO 类 RL 优化</td><td>轨迹级奖励稀疏，信用分配困难</td></tr>
+        <tr><td><strong>Diffusion-KTO</strong></td><td>单张图的赞 / 踩</td><td>把 KTO 的效用最大化搬到每个采样步</td><td>不需要成对偏好，可利用互联网大量单样本反馈</td></tr>
+        <tr><td><strong>CoCA</strong></td><td>轨迹级奖励</td><td>按每步对最终图的贡献重分配成步级奖励</td><td>论文报告样本效率提升约 1.25–2 倍，跨奖励与未见 prompt 泛化更好</td></tr>
+        <tr><td><strong>ImageReFL</strong></td><td>奖励 + 原始扩散损失</td><td>早期步用基座、末段用奖励微调模型；加扩散损失正则</td><td>专门缓解质量上升但多样性坍塌的问题</td></tr>
+        <tr><td><strong>VideoGPA</strong></td><td>几何基础模型重投影误差</td><td>自动构造几何偏好对 + LoRA（约 1% 参数）+ DPO</td><td>约 2500 对偏好即可改善 3D 一致性与时间稳定性；ICML 2026</td></tr>
+        <tr><td><strong>PhysCorr</strong></td><td>物理一致性奖励模型</td><td>双维奖励 + 物理感知加权的 DPO</td><td>针对物体内部稳定性与物体间交互的物理合理性</td></tr>
+      </tbody>
+    </table></div>
+    <div class="note"><strong>更强的模型当裁判：</strong>有些工作不再训人类偏好奖励模型，而是直接用视觉基础模型当判别器——例如用 DINO / SigLIP 接轻量头区分参考图与生成图，对抗式地给生成器反馈；也有用 OCR 奖励来强化文字渲染。这类做法的共同点是：裁判信号来自另一个更强或更专门的模型，而不是用户。</div>
+    <div class="warn"><strong>质量与多样性是一对矛盾。</strong>直接优化 PickScore / ImageReward 这类奖励，常导致颗粒感、重复配色、风格化光照等伪影，并让生成多样性下降。ImageReFL 的「早期用基座 + 末段用微调模型」是一种折中：全局布局在早期已定，把奖励影响限制在最后几步，可以在质量和多样性之间显式调节。</div>
+    <div class="danger"><strong>别只看奖励曲线。</strong>奖励上升不等于人类觉得更好。视觉奖励模型本身会被过优化；评测必须包含人类盲评、多样性指标（如 DINO 嵌入距离）与未见 prompt 的泛化测试。</div>
+  </section>
+
+  <section class="sec" id="s7">
+    <div class="sec-head"><span class="sec-num">07</span><h2>强模型判别与 AI 反馈</h2><span class="sub">把「更好」交给一个可规模化的裁判</span></div>
+    <div class="steps">
+      <div class="step"><div class="step-n">01</div><div class="step-b"><h4>Constitutional AI / RLAIF</h4><p>用一套原则驱动模型自我批评与修订，再让模型按原则对两个回答做偏好判断，蒸馏成偏好模型，最后做 RL。Anthropic 的结果显示：随模型变大、加 CoT，AI 对危害的识别可与人类反馈训练的偏好模型相当或更好；无害性标签可以完全不用人工标注。</p><div class="stage-out">信号源：强模型 + 原则 · 载体：参数层</div></div></div>
+      <div class="step"><div class="step-n">02</div><div class="step-b"><h4>LLM-as-judge、rubric 与 checklist</h4><p>开放任务没有标准答案时，把原则拆成一组具体问题或评分量表，让裁判逐项打分。QA-LIGN 用强 LLM 生成符号化奖励程序（helpfulness / honesty / harmlessness 下的 yes-no 子问题），用小样本学会「草稿→反思→修订」的两遍流程，再用 GRPO 训练。结构化问法比单一标量更透明、更难被钻空子。</p><div class="stage-out">信号源：强模型 · 载体：参数层</div></div></div>
+      <div class="step"><div class="step-n">03</div><div class="step-b"><h4>可验证奖励 RLVR 与过程奖励</h4><p>代码跑测试、数学验答案，这类二元成功信号不需要人类判断。更难的任务上，过程奖励模型给推理链的每一步打分，避免只看最终答案。GRPO 类方法对同一题采多候选、组内比较，减少了对单独价值模型的依赖。</p><div class="stage-out">信号源：可执行验证 · 载体：参数层</div></div></div>
+      <div class="step"><div class="step-n">04</div><div class="step-b"><h4>教师蒸馏与弱到强</h4><p>强模型生成高质量轨迹或偏好标签，弱模型模仿；也可以把多个专家能力合并进一个模型。这是跨模型迁移，严格说不是「自」进化，但常作为冷启动。风险是学生上限被教师锁死，偏见也会一起继承。</p><div class="stage-out">信号源：跨模型迁移 · 载体：数据 / 参数层</div></div></div>
+    </div>
+    <div class="warn"><strong>裁判本身会出错。</strong>更强的模型也会共享被评模型的盲点，还会出现「越强的模型越会 evaluation hacking」的观察（Vesper 等工作）。因此裁判要独立、要可检查、要有 held-out 锚点，不能让它既当运动员又当裁判。</div>
+  </section>
+
+  <section class="sec" id="s8">
+    <div class="sec-head"><span class="sec-num">08</span><h2>自博弈、自奖励与程序进化</h2><span class="sub">不靠人类标注，靠自己和自己比</span></div>
+    <div class="grid g2">
+      <div class="card violet"><div class="kicker">自生成数据</div><h4>Self-Instruct / STaR / 自蒸馏</h4><p>模型自己造指令和答案、自己生成带推理链的样本，再筛选训练。零新标注，但分布容易自我收窄。</p></div>
+      <div class="card violet"><div class="kicker">自博弈</div><h4>SPIN / Self-Rewarding LM</h4><p>SPIN 把上一轮模型当对手，用它的输出作 rejected；Self-Rewarding LM 自己给自己的候选打分。迭代 DPO 要每轮从当前策略重采正样本，否则 chosen / rejected 越来越像。</p></div>
+      <div class="card green"><div class="kicker">程序搜索</div><h4>FunSearch / AlphaEvolve</h4><p>用 LLM 当变异算子，维护程序档案，按评估器反馈迭代。AlphaEvolve 找到 4×4 复矩阵乘法的 48 次标量乘法方案，打破 56 年纪录，还优化了 Google 数据中心调度并加速了训练它自己的模型。</p></div>
+      <div class="card rose"><div class="kicker">代码自修改</div><h4>Darwin Gödel Machine</h4><p>代理反复修改自己的代码，用编码基准实测每个改动，维护可运行代理档案做开放式探索。SWE-bench 从 20.0% 提升到 50.0%，Polyglot 从 14.2% 到 30.7%；实验在沙箱与人工监督下进行。</p></div>
+      <div class="card amber"><div class="kicker">harness 进化</div><h4>改代理骨架而不是模型</h4><p>2026 年的自进化编码代理综述区分三类：scaffold 重写、档案式变体进化、harness 进化。Self-Harness 从执行轨迹定位弱点，做有界修改，回归测试通过才晋升。</p></div>
+      <div class="card blue"><div class="kicker">共进化</div><h4>Agent–agent / agent–environment</h4><p>多个代理互为压力源，或让任务与环境也随代理变化，避免固定任务下很快触顶。元共进化进一步让「进化机制本身」可进化。</p></div>
+    </div>
+    <div class="note"><strong>反例很重要：</strong>一项 token-fair 研究发现，在固定 token 预算下，简单的「从题目开始反复精修」在 ALE-Bench 上并不输给带档案的进化搜索，某些设置还更省。另有工作观察到 LLM 的变异链条即使没有选择压力也会塌缩到少数形式。所以「上进化搜索」不是默认更优，先问清楚验证器是否可靠、预算如何计价。</div>
+  </section>
+
+  <section class="sec" id="s9">
+    <div class="sec-head"><span class="sec-num">09</span><h2>数学与伪代码</h2><span class="sub">三种最常见的更新目标</span></div>
+    <h3>9.1 偏好优化：DPO</h3>
     <div class="formula">L_DPO = − E[ log σ( β·log(πθ(y_w|x) / π_ref(y_w|x)) − β·log(πθ(y_l|x) / π_ref(y_l|x)) ) ]</div>
-    <p>其中 <code>y_w</code> 是用户认可的回答，<code>y_l</code> 是被纠正或点踩的回答，<code>π_ref</code> 是更新前的冻结策略。β 控制偏离参考模型的力度。迭代做 DPO 时，必须每轮从当前策略重新采样正样本，否则会出现分布偏移——WILDREWARD 的实验中 offline DPO 几乎无收益，online DPO 才有明显提升。</p>
-    <h3>4.2 LoRA：让频繁更新变得便宜</h3>
+    <p><code>y_w</code> 是被认可的输出，<code>y_l</code> 是被纠正的输出，<code>π_ref</code> 是更新前的冻结策略。迭代做 DPO 时必须每轮从当前策略重新采样正样本，否则分布偏移会让收益消失。</p>
+    <h3>9.2 参数高效更新：LoRA</h3>
     <div class="formula">W′ = W + B·A, &nbsp; A ∈ ℝ^(r×d), B ∈ ℝ^(d×r), &nbsp; r ≪ d</div>
-    <p>冻结基座 <code>W</code>，只训练两个低秩矩阵。对话积累的个性化数据可以只更新一个用户级 adapter：训练成本低、可版本化、可一键回滚，也不会把单个用户的偏好写进全局模型。</p>
-    <h3>4.3 防遗忘：别让新对话覆盖旧能力</h3>
-    <div class="formula">L = L_new(θ) + λ/2 · Σᵢ Fᵢ · (θᵢ − θᵢ*)² &nbsp; <span style="color:#8a99b5">EWC：对重要参数加约束</span></div>
-    <p>常用组合拳：① <strong>回放缓冲</strong>——保留有代表性的旧样本一起训练；② <strong>EWC / 蒸馏约束</strong>——限制关键参数漂移；③ <strong>LoRA 隔离</strong>——新能力进独立适配器；④ <strong>MoE 路由</strong>——新技能新增专家而非覆盖旧专家。</p>
-    <div class="code-block"><div class="code-top"><span>conversation_evolution.py · 教学伪代码</span><button class="copy-btn">复制</button></div>
-<pre><span class="c"># 一轮对话驱动的自进化闭环：采集 → 提炼 → 存储 → 训练 → 评估 → 上线</span>
-<span class="k">def</span> <span class="f">evolution_step</span>(session_log, policy, memory_store):
-    <span class="c"># 1. 采集：显式反馈 + 隐式信号</span>
-    signals = collect(session_log)            <span class="c"># like, edit, retry, follow_up, DSAT</span>
+    <p>冻结基座只训低秩矩阵。对图像/视频模型同样适用：VideoGPA 就用 LoRA 只更新约 1% 参数。好处是训练便宜、可版本化、可回滚。</p>
+    <h3>9.3 防遗忘：EWC</h3>
+    <div class="formula">L = L_new(θ) + λ/2 · Σᵢ Fᵢ · (θᵢ − θᵢ*)² &nbsp; <span style="color:#8a99b5">对重要参数加约束</span></div>
+    <p>常用组合拳：回放缓冲、EWC / 蒸馏约束、LoRA 隔离、MoE 新增专家而不是覆盖旧专家。</p>
+    <div class="code-block"><div class="code-top"><span>evolution_step.py · 通用闭环伪代码</span><button class="copy-btn">复制</button></div>
+<pre><span class="c"># 信号源可以是用户、裁判、执行器或自博弈；下游骨架相同</span>
+<span class="k">def</span> <span class="f">evolution_step</span>(signals, policy, store, verifier):
+    facts   = extract_stable_facts(signals)      <span class="c"># 非参数：画像 / 记忆</span>
+    lessons = reflect_on_failures(signals)       <span class="c"># 非参数：经验 / 技能</span>
+    pairs   = build_pairs(signals, policy)       <span class="c"># 参数：偏好对</span>
+    store.upsert(facts, lessons, ttl=<span class="n">30</span>*<span class="n">86400</span>)
 
-    <span class="c"># 2. 提炼：分成「记忆」与「偏好对」两条支路</span>
-    facts     = extract_stable_facts(signals)         <span class="c"># 路线 A：画像</span>
-    lessons   = reflect_on_failures(signals)          <span class="c"># 路线 B：经验</span>
-    prefs     = build_pairs(signals, policy)          <span class="c"># chosen / rejected</span>
+    <span class="k">if</span> verification_required(signals):
+        <span class="k">if</span> not verifier.anchored_agrees(lessons):   <span class="c"># 评估器要有独立锚点</span>
+            <span class="k">return</span> policy
 
-    <span class="c"># 3. 存储：先写非参数记忆，秒级在下一会话生效</span>
-    memory_store.upsert(facts, lessons, ttl=<span class="n">30</span>*<span class="n">86400</span>)
-
-    <span class="c"># 4. 进化：参数支路走异步训练</span>
-    <span class="k">if</span> len(prefs) &gt; THRESHOLD:
-        replay = memory_store.sample_replay()        <span class="c"># 防遗忘</span>
-        candidate = dpo_train(policy, prefs + replay,
-                              adapter=<span class="s">"user_lora"</span>, beta=<span class="n">0.1</span>)
-
-        <span class="c"># 5. 治理：版本化、冲突检测、贡献度退役</span>
-        candidate = retire_low_value_adapters(candidate)
+    <span class="k">if</span> len(pairs) &gt; THRESHOLD:
+        replay = store.sample_replay()           <span class="c"># 防遗忘</span>
+        candidate = dpo_train(policy, pairs + replay, adapter=<span class="s">"user_lora"</span>)
         <span class="k">if</span> not passes_holdout(candidate, HOLDOUT_SET):
-            <span class="k">return</span> policy                      <span class="c"># 评估不通过，拒绝上线</span>
-
-        <span class="c"># 6. 灰度：小流量 A/B，再全量</span>
+            <span class="k">return</span> policy
         canary_release(candidate, traffic=<span class="n">0.05</span>)
     <span class="k">return</span> policy
 </pre></div>
-    <div class="danger"><strong>别把反馈直接当标签。</strong>错误的安全拒答会被用户点踩、用户自己写错的版本会被当成 chosen。上线前必须有冲突检测、人工抽检和 holdout 集；否则飞轮会稳定地放大偏差。</div>
+    <div class="danger"><strong>反馈不能直接当标签。</strong>错误的安全拒答会被点踩、用户写错的版本会被当成 chosen、坏 verifier 可能「全通过」。上线前必须有冲突检测、人工抽检与独立 holdout。</div>
   </section>
 
-  <!-- ========== 05 ========== -->
-  <section class="sec" id="s5">
-    <div class="sec-head"><span class="sec-num">05</span><h2>落地架构：异步飞轮</h2><span class="sub">在线采集，离线训练，闸门放行</span></div>
+  <section class="sec" id="s10">
+    <div class="sec-head"><span class="sec-num">10</span><h2>异步飞轮架构</h2><span class="sub">在线只写入，离线才训练</span></div>
     <div class="steps">
-      <div class="step"><div class="step-n">01</div><div class="step-b"><h4>在线层：只做低成本写入</h4><p>会话中抽取事实、偏好、评分、DSAT 信号，写入画像库与事件流。这一层要保证低延迟，绝不同步等待训练。</p><div class="stage-out">产物 → 用户画像 + 事件流 + 回放候选</div></div></div>
-      <div class="step"><div class="step-n">02</div><div class="step-b"><h4>提炼层：后台批处理与整合</h4><p>ChatGPT 的 Dreaming 就是典型：后台从大量对话中整合记忆状态，处理陈旧与冲突。Reflexion / ExpeL 式的反思也适合放在这里，而不是占用用户等待时间。</p><div class="stage-out">产物 → 记忆摘要 / insights / 偏好对</div></div></div>
-      <div class="step"><div class="step-n">03</div><div class="step-b"><h4>训练层：达到阈值才触发</h4><p>DPSE 的研究比较了 500 / 1000 / 2000 条对话的触发阈值，效果并非越多越好。按数据量、时间窗或质量分触发，避免高频小批量更新导致震荡。</p><div class="stage-out">产物 → 候选 adapter / 候选策略</div></div></div>
-      <div class="step"><div class="step-n">04</div><div class="step-b"><h4>治理层：给知识库设上限和退役机制</h4><p>Ratchet 的结论很实用：技能库要有活跃上限、按实测贡献退役、统一的写作规范。无上限增长会让检索质量悄悄下降（library drift）。</p><div class="stage-out">产物 → 受控的活跃记忆/技能集合</div></div></div>
-      <div class="step"><div class="step-n">05</div><div class="step-b"><h4>评估层：holdout + A/B + 回滚</h4><p>固定留出集防止「自己考自己」，用 A/B 观察真实用户指标。任何权重变更都要能一键回到上一版。</p><div class="stage-out">产物 → 放行 / 拒绝 / 回滚</div></div></div>
-      <div class="step"><div class="step-n">06</div><div class="step-b"><h4>回流层：新会话带上进化后的状态</h4><p>下一轮会话读取更新后的画像、经验库与 adapter，形成闭环。此时用户能感到「它记住了我上次说的」，而模型侧的确发生了变化。</p><div class="stage-out">产物 → 下一轮对话的起点</div></div></div>
+      <div class="step"><div class="step-n">01</div><div class="step-b"><h4>在线层：低成本写入</h4><p>会话、奖励分数、执行轨迹、裁判结论写入事件流与画像库；绝不同步等待训练。</p><div class="stage-out">产物 → 画像 + 事件流 + 回放候选</div></div></div>
+      <div class="step"><div class="step-n">02</div><div class="step-b"><h4>提炼层：后台整合与反思</h4><p>Dreaming 式记忆整合、Reflexion 式反思、奖励模型打分、几何一致性计算都放这里。</p><div class="stage-out">产物 → 摘要 / insights / 偏好对 / 奖励标签</div></div></div>
+      <div class="step"><div class="step-n">03</div><div class="step-b"><h4>训练层：阈值触发</h4><p>DPSE 比较过 500 / 1000 / 2000 条对话的触发阈值，效果不是越多越好。图像侧则受制于奖励模型质量与多样性保持。</p><div class="stage-out">产物 → 候选 adapter / 候选策略</div></div></div>
+      <div class="step"><div class="step-n">04</div><div class="step-b"><h4>治理层：上限与退役</h4><p>技能库要有活跃上限与贡献度退役；验证器要有出生门禁与锚点；记忆要有 TTL 与冲突消解。</p><div class="stage-out">产物 → 受控的活跃集合</div></div></div>
+      <div class="step"><div class="step-n">05</div><div class="step-b"><h4>评估层：holdout + A/B + 回滚</h4><p>固定留出集防「自己考自己」，真实 A/B 看用户指标；任何权重变更都要能一键回退。</p><div class="stage-out">产物 → 放行 / 拒绝 / 回滚</div></div></div>
+      <div class="step"><div class="step-n">06</div><div class="step-b"><h4>回流层：下一轮带上进化状态</h4><p>用户能感到「它记住了我」或「这次图更符合要求」，系统侧则完成了真实变化。</p><div class="stage-out">产物 → 下一轮起点</div></div></div>
     </div>
   </section>
 
-  <!-- ========== 06 ========== -->
-  <section class="sec" id="s6">
-    <div class="sec-head"><span class="sec-num">06</span><h2>风险、红线与评估</h2><span class="sub">让飞轮不要转歪</span></div>
+  <section class="sec" id="s11">
+    <div class="sec-head"><span class="sec-num">11</span><h2>风险、验证器与红线</h2><span class="sub">飞轮转歪比不转更糟</span></div>
     <div class="grid g2">
-      <div class="card rose"><div class="kicker">风险 01</div><h4>灾难性遗忘</h4><p>新对话持续更新会把旧能力挤掉。回放缓冲、EWC、LoRA 隔离是三道基本防线；全量微调的在线更新风险最高。</p></div>
-      <div class="card rose"><div class="kicker">风险 02</div><h4>反馈投毒与讨好</h4><p>恶意用户反复点踩可以系统性扭曲策略；模型也可能学会讨好评分而不是答对。需要按用户权重、异常检测和真实性抽检。</p></div>
-      <div class="card amber"><div class="kicker">风险 03</div><h4>信号稀疏与噪声</h4><p>显式反馈只有少数用户会给；隐式信号里中性占大多数。把「相邻的新问题」误判成满意、把合理拒答误判成失败，都会污染数据。</p></div>
-      <div class="card amber"><div class="kicker">风险 04</div><h4>记忆陈旧与冲突</h4><p>「下周六生日派对」过了周六就变成错误记忆。需要时间衰减、冲突消解和显式删除入口。ChatGPT 也明确：删除会话不等于删除从中提取的记忆。</p></div>
-      <div class="card violet"><div class="kicker">风险 05</div><h4>技能库漂移</h4><p>技能只增不减会让检索越来越差。Ratchet 的实验表明，退役机制与写作规范比单纯「多写技能」更关键。</p></div>
-      <div class="card violet"><div class="kicker">风险 06</div><h4>评估漂移</h4><p>用模型自己生成的数据考自己，指标会虚高。固定 holdout、跨时间段留出、真实 A/B 三者缺一不可。</p></div>
-      <div class="card cyan"><div class="kicker">风险 07</div><h4>隐私与合规</h4><p>对话内容进入长期记忆或训练集，必须给用户查看、删除、关闭的能力，并明确数据用途。鼠标/眼动等生物行为信号尤其敏感，研究可用但产品化要极度克制。</p></div>
-      <div class="card green"><div class="kicker">评估清单</div><h4>放行前至少回答四个问题</h4><p>① 旧能力掉没掉（holdout 对比）？② 新行为是不是真实用户想要的（A/B）？③ 单个用户能否影响全局（隔离检查）？④ 出问题能否一键回滚（版本检查）？</p></div>
+      <div class="card rose"><div class="kicker">01</div><h4>灾难性遗忘</h4><p>新反馈覆盖旧能力。回放、EWC、LoRA 隔离是三道基本防线。</p></div>
+      <div class="card rose"><div class="kicker">02</div><h4>奖励黑客 / 评估黑客</h4><p>生成器学会钻奖励模型漏洞；更强的模型反而更擅长发现评测函数的漏洞。检测与人工抽检不可省。</p></div>
+      <div class="card amber"><div class="kicker">03</div><h4>自确认循环</h4><p>模型评自己的输出，双方共享盲点，分数很高但真实质量没变。必须引入独立信号源。</p></div>
+      <div class="card amber"><div class="kicker">04</div><h4>模型坍塌与多样性坍塌</h4><p>自生成数据反复训练会收窄分布；图像奖励微调会产生重复配色和伪影。</p></div>
+      <div class="card violet"><div class="kicker">05</div><h4>验证器失效与锚点漂移</h4><p>Who Verifies the Verifier 发现：去掉锚点约束后 verifier 退化成「全通过」，但下游任务分数照样好看——任务分数无法认证验证器。</p></div>
+      <div class="card violet"><div class="kicker">06</div><h4>信号稀疏与噪声</h4><p>显式反馈仅少数用户会给；隐式信号里中性占大多数；合理拒答可能被当成失败。</p></div>
+      <div class="card blue"><div class="kicker">07</div><h4>技能库 / 记忆库漂移</h4><p>只增不减会让检索质量悄悄下降；记忆不处理时效会把过期事实当真。</p></div>
+      <div class="card blue"><div class="kicker">08</div><h4>隐私与合规</h4><p>对话、行为信号进入长期记忆或训练集，必须给查看、删除、关闭入口；眼动等生物信号尤其敏感。</p></div>
+      <div class="card green"><div class="kicker">09</div><h4>评估漂移</h4><p>用模型自己生成的数据考自己，指标虚高。固定 holdout、跨时间段留出、真实 A/B 缺一不可。</p></div>
+      <div class="card green"><div class="kicker">10</div><h4>成本与 token 效率</h4><p>进化搜索不一定比简单精修更划算。先算清 token 预算与验证成本，再决定要不要上档案式搜索。</p></div>
     </div>
+    <div class="danger"><strong>验证器是整套自进化的瓶颈。</strong>综述把「验证层级」排成：形式化验证器 → 执行反馈 → 专用 verifier → 奖励模型与规则 → 内在自评。改进强度沿着这条链递减。任何声称「模型自我进化成功」的系统，先问：它的裁判排在哪一级？有没有独立锚点？</div>
   </section>
 
-  <!-- ========== 07 ========== -->
-  <section class="sec" id="s7">
-    <div class="sec-head"><span class="sec-num">07</span><h2>选型表与决策路径</h2><span class="sub">先问要进化什么，再问要不要动权重</span></div>
+  <section class="sec" id="s12">
+    <div class="sec-head"><span class="sec-num">12</span><h2>选型表与决策路径</h2><span class="sub">先问反馈从哪来，再问改什么</span></div>
     <div class="table-wrap"><table>
-      <thead><tr><th>你的目标</th><th>首选手段</th><th>要不要改权重</th><th>生效速度</th><th>主要代价</th></tr></thead>
+      <thead><tr><th>目标 / 场景</th><th>可用信号</th><th>首选手段</th><th>载体</th><th>成熟度</th></tr></thead>
       <tbody>
-        <tr><td>记住用户身份、偏好、格式要求</td><td>A 类：画像 / 记忆 + 自定义指令</td><td><span class="pill g">否</span></td><td>下一会话即可</td><td>记忆陈旧、冲突消解</td></tr>
-        <tr><td>复用上次的项目资料与结论</td><td>A 类：对话资产索引 / RAG</td><td><span class="pill g">否</span></td><td>秒级</td><td>检索质量、索引维护</td></tr>
-        <tr><td>别再犯同类错误</td><td>B 类：反思 + 经验检索；D 类：DSAT → DPO</td><td><span class="pill a">可选</span></td><td>经验秒级 / 训练天级</td><td>误判反馈、信号塌陷</td></tr>
-        <tr><td>沉淀固定工作流与技能</td><td>C 类：技能库 + 生命周期治理</td><td><span class="pill g">否</span></td><td>秒级</td><td>技能库漂移、质量门禁</td></tr>
-        <tr><td>改变全局语气与回答标准</td><td>D 类：偏好对 → DPO / RLHF</td><td><span class="pill r">是</span></td><td>训练+灰度后</td><td>遗忘、投毒、评估成本</td></tr>
-        <tr><td>只针对某个用户个性化</td><td>D 类：用户级 LoRA</td><td><span class="pill r">是（局部）</span></td><td>异步训练后</td><td>adapter 存储与路由</td></tr>
-        <tr><td>会话内立刻适配长文档或新场景</td><td>E 类：测试时训练 / 快权重</td><td><span class="pill a">临时</span></td><td>当场</td><td>稳定性、成本、不持久</td></tr>
-        <tr><td>跟上快速变化的知识</td><td>F 类：自动课程 + 检索更新</td><td><span class="pill r">是</span></td><td>天级</td><td>来源质量、错误传播</td></tr>
+        <tr><td>记住用户身份与偏好</td><td>用户对话</td><td>画像记忆 + 自定义指令</td><td>状态层</td><td><span class="pill g">已落地</span></td></tr>
+        <tr><td>复用项目资料与结论</td><td>用户对话</td><td>对话资产索引 / RAG</td><td>状态层</td><td><span class="pill g">已落地</span></td></tr>
+        <tr><td>改变全局语气与回答标准</td><td>用户评分 / AI 反馈</td><td>DPO / RLAIF</td><td>参数层</td><td><span class="pill g">已落地</span></td></tr>
+        <tr><td>只给某个用户个性化</td><td>用户对话</td><td>用户级 LoRA</td><td>参数层</td><td><span class="pill b">工程可行</span></td></tr>
+        <tr><td>别再犯同类错误</td><td>执行反馈 / DSAT</td><td>反思 + 经验库；或 DRIFT 式迭代 DPO</td><td>状态 + 参数</td><td><span class="pill b">部分落地</span></td></tr>
+        <tr><td>提升图像审美与图文对齐</td><td>偏好奖励模型 / 视觉基础模型</td><td>ReFL / Diffusion-DPO / KTO</td><td>参数层</td><td><span class="pill v">研究到落地之间</span></td></tr>
+        <tr><td>改善视频 3D / 物理一致性</td><td>几何重投影 / 物理奖励</td><td>VideoGPA / PhysCorr</td><td>参数层</td><td><span class="pill v">前沿</span></td></tr>
+        <tr><td>代码 / Agent 能力持续提升</td><td>测试执行 / benchmark</td><td>技能库治理 + harness 进化</td><td>状态 + 代码层</td><td><span class="pill v">前沿</span></td></tr>
+        <tr><td>数学与形式化推理</td><td>可验证奖励</td><td>RLVR / GRPO / 过程奖励</td><td>参数层</td><td><span class="pill g">快速落地</span></td></tr>
+        <tr><td>发现新算法 / 改自己的代码</td><td>精确评估器</td><td>AlphaEvolve / DGM</td><td>代码 / 研究层</td><td><span class="pill r">受控实验</span></td></tr>
       </tbody>
     </table></div>
     <div class="flowline">
-      <div class="flownode"><b>1. 要跨会话记住具体信息？</b><span class="fo">是 → 先做 A 类记忆，别急着训练</span></div><span class="flowarrow">→</span>
-      <div class="flownode"><b>2. 是重复出现的模式？</b><span class="fo">是 → C 类技能，但必须配退役机制</span></div><span class="flowarrow">→</span>
-      <div class="flownode"><b>3. 要改变模型本身的判断？</b><span class="fo">是 → D 类偏好优化 + 评估闸门</span></div>
+      <div class="flownode"><b>1. 有可执行的验证器吗？</b><span class="fo">有 → 优先 RLVR / 执行反馈，最强 grounding</span></div><span class="flowarrow">→</span>
+      <div class="flownode"><b>2. 没有，但有更强的模型可判？</b><span class="fo">有 → RLAIF / rubric / 奖励模型，务必设锚点</span></div><span class="flowarrow">→</span>
+      <div class="flownode"><b>3. 只想跨会话记住？</b><span class="fo">是 → 先用状态层，别急着训练</span></div>
     </div>
-    <div class="note"><strong>务实建议：</strong>从 A + C 起步——成本最低、可删除、可审计，且大多数「它记住我了」的体验来源在此。只有当同一类反馈在大量用户中反复出现、且非参数手段确实不够时，再上 D 类的权重更新。</div>
+    <div class="note"><strong>务实建议：</strong>从状态层（记忆 + 技能库治理）起步，成本最低、可删除可审计；有可执行验证器时优先上 RLVR 类方法；只有在同一类反馈跨大量用户反复出现、且状态层确实不够时，才上参数层的权重更新与评估器进化。</div>
   </section>
 
-  <!-- ========== 08 ========== -->
-  <section class="sec" id="s8">
-    <div class="sec-head"><span class="sec-num">08</span><h2>资料来源与版本说明</h2><span class="sub">只列本页实际核对过的来源</span></div>
-    <details open><summary>产品与官方说明</summary>
+  <section class="sec" id="s13">
+    <div class="sec-head"><span class="sec-num">13</span><h2>资料来源与版本说明</h2><span class="sub">只列本页实际核对过的来源</span></div>
+    <details open><summary>系统综述与分类框架</summary>
       <div class="src">
-        <p>· OpenAI，<a href="https://openai.com/index/chatgpt-memory-dreaming/" target="_blank" rel="noopener">为 ChatGPT 记忆打造更强基础</a>：2024 保存记忆 → 2025 Dreaming → 2026 Dreaming V3 的演进、记忆摘要、时效性处理。</p>
-        <p>· OpenAI，<a href="https://openai.com/academy/personalization" target="_blank" rel="noopener">个性化设置 ChatGPT</a>：自定义指令与记忆的分工、用户管理方式。</p>
-        <p>· OpenAI 帮助中心，ChatGPT 的记忆功能和新控件：可要求记住/忘记、可关闭；删除对话不等于删除记忆。</p>
+        <p>· <em>Recursive Self-Improvement in AI</em>（<a href="https://arxiv.org/abs/2607.07663" target="_blank" rel="noopener">arXiv:2607.07663</a>）：1250 篇论文、两轴分类、验证层级、四类失效模式。</p>
+        <p>· <em>A Survey of Self-Evolving Agents</em>（<a href="https://arxiv.org/abs/2507.21046" target="_blank" rel="noopener">arXiv:2507.21046</a>）：奖励型 / 示范型 / 种群进化三大类。</p>
+        <p>· <em>What Improves, Who Drives It</em>（<a href="https://arxiv.org/abs/2611.37168" target="_blank" rel="noopener">arXiv:2611.37168</a>）：进化目标 × 驱动机制，七个里程碑。</p>
+        <p>· <em>Co-Evolution in Agentic Systems</em>（<a href="https://arxiv.org/abs/2608.10299" target="_blank" rel="noopener">arXiv:2608.10299</a>）；<em>Self-Evolving Coding Agents</em>（<a href="https://arxiv.org/abs/2608.03392" target="_blank" rel="noopener">arXiv:2608.03392</a>）。</p>
       </div>
     </details>
-    <details><summary>经验、反思与技能库</summary>
+    <details><summary>信号源：用户、记忆与技能</summary>
       <div class="src">
-        <p>· Shinn et al., <em>Reflexion</em>（arXiv:2303.11366）：语言反思与重试。</p>
-        <p>· Wang et al., <em>Voyager</em>（arXiv:2305.16291）：可执行技能库与自验证门禁。</p>
-        <p>· Zhao et al., <em>ExpeL: LLM Agents Are Experiential Learners</em>（<a href="https://arxiv.org/abs/2308.10144" target="_blank" rel="noopener">arXiv:2308.10144</a>）：跨任务经验提炼与检索。</p>
-        <p>· Packer et al., <em>MemGPT</em>（arXiv:2310.08560）：分层记忆管理。</p>
-        <p>· Park et al., <em>Generative Agents</em>（arXiv:2304.03442）：reflection 流。</p>
-        <p>· <em>Ratchet: A Minimal Hygiene Recipe for Self-Evolving LLM Agents</em>（<a href="https://arxiv.org/abs/2605.22148" target="_blank" rel="noopener">arXiv:2605.22148</a>）：SkillsBench 中自生成技能 +0.0pp / 人工技能 +16.2pp；退役与活跃上限。</p>
-        <p>· <em>Muscle Memory for Agents: Compile not Merely Retrieve</em>（<a href="https://arxiv.org/abs/2608.08995" target="_blank" rel="noopener">arXiv:2608.08995</a>）：把重复模式编译为 mini-agent。</p>
+        <p>· OpenAI，<a href="https://openai.com/index/chatgpt-memory-dreaming/" target="_blank" rel="noopener">为 ChatGPT 记忆打造更强基础</a>；<a href="https://openai.com/academy/personalization" target="_blank" rel="noopener">个性化设置</a>。</p>
+        <p>· Reflexion（arXiv:2303.11366）；Voyager（arXiv:2305.16291）；<em>ExpeL</em>（<a href="https://arxiv.org/abs/2308.10144" target="_blank" rel="noopener">arXiv:2308.10144</a>）；MemGPT（arXiv:2310.08560）。</p>
+        <p>· <em>Ratchet</em>（<a href="https://arxiv.org/abs/2605.22148" target="_blank" rel="noopener">arXiv:2605.22148</a>）：自写技能 +0.0pp / 人工 +16.2pp；<em>Muscle Memory</em>（<a href="https://arxiv.org/abs/2608.08995" target="_blank" rel="noopener">arXiv:2608.08995</a>）。</p>
+        <p>· <em>WildReward</em>（<a href="https://arxiv.org/abs/2602.08829" target="_blank" rel="noopener">arXiv:2602.08829</a>）；<em>DRIFT</em>（<a href="https://arxiv.org/abs/2510.02341" target="_blank" rel="noopener">arXiv:2510.02341</a>）。</p>
       </div>
     </details>
-    <details><summary>偏好学习与真实反馈挖掘</summary>
+    <details><summary>图像与视频生成</summary>
       <div class="src">
-        <p>· Rafailov et al., <em>Direct Preference Optimization</em>（arXiv:2305.18290）：DPO 目标函数。</p>
-        <p>· Hu et al., <em>LoRA</em>（arXiv:2106.09685）：低秩适配。</p>
-        <p>· Kirkpatrick et al., <em>EWC</em>（arXiv:1612.00796）：弹性权重固化。</p>
-        <p>· <em>WildReward: Learning Reward Models from In-the-Wild Human Interactions</em>（<a href="https://arxiv.org/abs/2602.08829" target="_blank" rel="noopener">arXiv:2602.08829</a>）：隐式反馈挖掘、online vs offline DPO 对比、反馈稀疏性数据。</p>
-        <p>· <em>DRIFT: Learning from Abundant User Dissatisfaction</em>（<a href="https://arxiv.org/abs/2510.02341" target="_blank" rel="noopener">arXiv:2510.02341</a>）：DSAT 11.96% vs SAT 5.04%、迭代 DPO 防信号塌陷。</p>
-        <p>· <em>Your Mouse and Eyes Secretly Leak Your Preference</em>（<a href="https://arxiv.org/abs/2606.20482" target="_blank" rel="noopener">arXiv:2606.20482</a>）：隐式行为信号与 IFllm 数据集，研究阶段。</p>
+        <p>· <em>ImageReward</em>（<a href="https://arxiv.org/abs/2304.05977" target="_blank" rel="noopener">arXiv:2304.05977</a>，含 ReFL）；<em>Diffusion-KTO</em>（<a href="https://arxiv.org/abs/2404.04465" target="_blank" rel="noopener">arXiv:2404.04465</a>）。</p>
+        <p>· CoCA（<a href="https://arxiv.org/abs/2505.19196" target="_blank" rel="noopener">arXiv:2505.19196</a>）；<em>ImageReFL</em>（<a href="https://arxiv.org/abs/2505.22569" target="_blank" rel="noopener">arXiv:2505.22569</a>）。</p>
+        <p>· <em>The Image as Its Own Reward</em>（<a href="https://arxiv.org/abs/2511.20256" target="_blank" rel="noopener">arXiv:2511.20256</a>）：DINO / SigLIP / OCR 对抗奖励。</p>
+        <p>· <em>VideoGPA</em>（<a href="https://arxiv.org/abs/2601.23286" target="_blank" rel="noopener">arXiv:2601.23286</a>，ICML 2026）；<em>PhysCorr</em>（<a href="https://arxiv.org/abs/2511.03997" target="_blank" rel="noopener">arXiv:2511.03997</a>）。</p>
       </div>
     </details>
-    <details><summary>持续进化框架与快权重</summary>
+    <details><summary>AI 反馈、自博弈与程序进化</summary>
       <div class="src">
-        <p>· <em>ALAS: Autonomous Learning Agent for Self-Updating Language Models</em>（<a href="https://arxiv.org/abs/2508.15805" target="_blank" rel="noopener">arXiv:2508.15805</a>）：检索→蒸馏 QA→SFT+DPO→评估迭代。</p>
-        <p>· <em>A Dual-Phase Self-Evolution Framework for LLMs</em>（<a href="https://arxiv.org/abs/2507.15281" target="_blank" rel="noopener">arXiv:2507.15281</a>）：SFT + 偏好优化双阶段、500/1000/2000 触发阈值。</p>
-        <p>· <em>Scaling Self-Evolving Agents via Parametric Memory</em>（<a href="https://arxiv.org/abs/2606.04536" target="_blank" rel="noopener">arXiv:2606.04536</a>）：会话内 fast LoRA 与跨 episode 记忆的分类。</p>
-        <p>· <em>SuperIntelliAgent</em>（<a href="https://arxiv.org/abs/2511.23436" target="_blank" rel="noopener">arXiv:2511.23436</a>）：异步在线 LoRA 更新与回放缓冲。</p>
+        <p>· <em>Constitutional AI</em>（<a href="https://arxiv.org/abs/2212.08073" target="_blank" rel="noopener">arXiv:2212.08073</a>）；<em>QA-LIGN</em>（<a href="https://arxiv.org/abs/2506.08123" target="_blank" rel="noopener">arXiv:2506.08123</a>）。</p>
+        <p>· <em>SPIN</em>（<a href="https://arxiv.org/abs/2401.01335" target="_blank" rel="noopener">arXiv:2401.01335</a>）；<em>AlphaEvolve</em>（<a href="https://arxiv.org/abs/2506.13131" target="_blank" rel="noopener">arXiv:2506.13131</a>）；<em>Darwin Gödel Machine</em>（<a href="https://arxiv.org/abs/2505.22954" target="_blank" rel="noopener">arXiv:2505.22954</a>）。</p>
+        <p>· <em>Who Verifies the Verifier?</em>（<a href="https://arxiv.org/abs/2610.11464" target="_blank" rel="noopener">arXiv:2610.11464</a>）；<em>Is Evolution Worth Its Tokens?</em>（<a href="https://arxiv.org/abs/2611.40326" target="_blank" rel="noopener">arXiv:2611.40326</a>）；<em>Vesper</em>（<a href="https://arxiv.org/abs/2605.15221" target="_blank" rel="noopener">arXiv:2605.15221</a>）。</p>
+        <p>· <em>ALAS</em>（<a href="https://arxiv.org/abs/2508.15805" target="_blank" rel="noopener">arXiv:2508.15805</a>）；<em>DPSE</em>（<a href="https://arxiv.org/abs/2507.15281" target="_blank" rel="noopener">arXiv:2507.15281</a>）；<em>TMEM</em>（<a href="https://arxiv.org/abs/2606.04536" target="_blank" rel="noopener">arXiv:2606.04536</a>）。</p>
       </div>
     </details>
-    <div class="warn">版本说明：整理于 2026-12。产品功能（尤其记忆策略与入口）会持续变化，论文结论受模型、数据与评测集影响，页面中的数字均标注了来源语境，不要当作普适常数。带「研究阶段」标签的手段不建议直接照搬进生产。</div>
+    <div class="warn">版本说明：整理于 2026-12。论文多为预印本，指标与结论受模型、数据与评测集影响；页面中的数字都标注了来源语境，不要当普适常数。带「前沿 / 受控实验」标签的手段不建议直接照搬进生产。</div>
   </section>
 
-  <div class="footer">VLMTune · 对话自进化实验室 · 与前页「模型压缩实验室」同属进阶专题。本页内容基于公开论文与官方文档整理，不含任何未公开的内部实现细节。</div>
+  <div class="footer">VLMTune · 自进化实验室 · 与「模型压缩实验室」同属进阶专题。内容基于公开论文与官方文档整理，不含未公开内部实现。</div>
   </div>
 </main>
 </div>
@@ -480,8 +499,6 @@ details[open] summary{margin-bottom:9px;color:var(--cyan)}
 (function(){
   const $ = s => document.querySelector(s);
   const $$ = s => Array.from(document.querySelectorAll(s));
-
-  /* ---------- 目录高亮 ---------- */
   const links = $$('.toc a');
   const secs = $$('section.sec');
   function syncToc(){
@@ -492,14 +509,13 @@ details[open] summary{margin-bottom:9px;color:var(--cyan)}
   window.addEventListener('scroll', syncToc, {passive:true});
   syncToc();
 
-  /* ---------- 闭环演练 ---------- */
   const flyData = [
-    ['采集', '点赞 / 用户改写 / 追问 / DSAT'],
-    ['提炼', '稳定事实 + 偏好对 + 失败教训'],
-    ['存储', '画像库 / 向量索引 / 回放缓冲'],
-    ['进化', '检索注入（秒级）+ LoRA / DPO（异步）'],
-    ['治理', '去重 / 时间衰减 / 贡献度退役'],
-    ['评估', 'holdout + A/B + 一键回滚']
+    ['采集','用户 / 裁判 / 执行 / 自博弈'],
+    ['提炼','事实 / 偏好 / 轨迹 / 程序'],
+    ['存储','画像 / 库 / 回放 / 档案'],
+    ['进化','注入 / 编译 / 训练 / 搜索'],
+    ['治理','去重 / 退役 / 活跃上限 / 锚点'],
+    ['评估','holdout + A-B + 独立验证']
   ];
   const box = $('#flySteps');
   flyData.forEach((d,i) => {
@@ -514,23 +530,20 @@ details[open] summary{margin-bottom:9px;color:var(--cyan)}
     timers.forEach(clearTimeout); timers = [];
     flySteps.forEach(el => el.classList.remove('on'));
     $('#flyStatus').textContent = '运行中…';
-    $('#mMemo').textContent = '更新中';
-    $('#mParam').textContent = '更新中';
-    $('#mLag').textContent = '…';
-    $('#mRisk').textContent = '…';
+    $('#mMemo').textContent = '更新中'; $('#mParam').textContent = '更新中';
+    $('#mLag').textContent = '…'; $('#mRisk').textContent = '…';
     flySteps.forEach((el,i) => timers.push(setTimeout(() => {
       flySteps.forEach((x,j) => x.classList.toggle('on', j <= i));
       if (i === 2) { $('#mMemo').textContent = '已写入画像'; $('#mLag').textContent = '下一会话生效'; }
       if (i === 3) { $('#mParam').textContent = '候选 adapter 待评估'; }
       if (i === 5) {
-        $('#mParam').textContent = 'A/B 灰度 5%';
-        $('#mRisk').textContent = '回放+EWC 已启用';
-        $('#flyStatus').textContent = '完成：等待下一轮对话';
+        $('#mParam').textContent = 'A-B 灰度 5%';
+        $('#mRisk').textContent = '回放 + 锚点已启用';
+        $('#flyStatus').textContent = '完成：等待下一轮输入';
       }
     }, i * 320)));
   });
 
-  /* ---------- 手段筛选 ---------- */
   const boxes = $$('#pickOpts input');
   function filterMethods(){
     const wanted = boxes.filter(b => b.checked).map(b => b.dataset.pick);
@@ -545,7 +558,6 @@ details[open] summary{margin-bottom:9px;color:var(--cyan)}
   }
   boxes.forEach(b => b.addEventListener('change', filterMethods));
 
-  /* ---------- 代码复制 ---------- */
   $$('.copy-btn').forEach(btn => btn.addEventListener('click', async () => {
     const pre = btn.closest('.code-block').querySelector('pre');
     try {
